@@ -158,6 +158,12 @@ data class Video(
     @SerializedName("timelineError")
     val timelineError: String,
 
+    /**
+     * Ready renditions of the video, lowest resolution first.
+     */
+    @SerializedName("renditions")
+    val renditions: List<VideoRendition>,
+
 ) {
     fun toMap(): Map<String, Any?> = mapOf(
         "\$id" to id as Any,
@@ -185,6 +191,7 @@ data class Video(
         "audioSampleRate" to audioSampleRate as Any,
         "timelineStatus" to timelineStatus.value as Any,
         "timelineError" to timelineError as Any,
+        "renditions" to renditions.map { it.toMap() } as Any,
     )
 
     companion object {
@@ -217,6 +224,7 @@ data class Video(
             audioSampleRate = ((if (map.containsKey("audioSampleRate")) map["audioSampleRate"] else 0) as Number).toLong(),
             timelineStatus = VideoTimelineStatus.values().find { it.value == (if (map.containsKey("timelineStatus")) map["timelineStatus"] else "pending") as String }!!,
             timelineError = (if (map.containsKey("timelineError")) map["timelineError"] else "") as String,
+            renditions = ((if (map.containsKey("renditions")) map["renditions"] else listOf<Any?>()) as List<Map<String, Any>>).map { VideoRendition.from(map = it) },
         )
     }
 }

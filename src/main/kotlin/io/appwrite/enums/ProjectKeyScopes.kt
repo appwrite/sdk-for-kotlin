@@ -231,8 +231,6 @@ enum class ProjectKeyScopes(val value: String) {
     PRESENCES_READ("presences.read"),
     @SerializedName("presences.write")
     PRESENCES_WRITE("presences.write"),
-    @SerializedName("videos.play")
-    VIDEOS_PLAY("videos.play"),
     @SerializedName("videos.read")
     VIDEOS_READ("videos.read"),
     @SerializedName("videos.write")
