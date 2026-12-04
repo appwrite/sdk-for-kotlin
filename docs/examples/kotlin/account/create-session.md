@@ -11,7 +11,7 @@ val client = Client()
 val account = Account(client)
 
 val response = account.createSession(
-    userId = "<USER_ID>",
+    tokenId = "<TOKEN_ID>",
     secret = "<SECRET>"
 )
 ```
