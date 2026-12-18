@@ -75,18 +75,6 @@ data class Domain(
     var transferStatus: DomainTransferStatusEnum?,
 
     /**
-     * Registrant email address that still has to be confirmed. Null when no verification is pending.
-     */
-    @SerializedName("registrantVerificationEmail")
-    var registrantVerificationEmail: String?,
-
-    /**
-     * Date by which the registrant must confirm their email address, in ISO 8601 format. The domain can be suspended once it passes. Null when no verification is pending.
-     */
-    @SerializedName("registrantVerificationDeadline")
-    var registrantVerificationDeadline: String?,
-
-    /**
      * Team ID.
      */
     @SerializedName("teamId")
@@ -111,8 +99,6 @@ data class Domain(
         "autoRenewal" to autoRenewal as Any,
         "renewalPrice" to renewalPrice as Any,
         "transferStatus" to transferStatus?.value as Any?,
-        "registrantVerificationEmail" to registrantVerificationEmail as Any?,
-        "registrantVerificationDeadline" to registrantVerificationDeadline as Any?,
         "teamId" to teamId as Any,
         "dnsRecords" to dnsRecords.map { it.toMap() } as Any,
     )
@@ -133,8 +119,6 @@ data class Domain(
             autoRenewal = (if (map.containsKey("autoRenewal")) map["autoRenewal"] else false) as Boolean,
             renewalPrice = ((if (map.containsKey("renewalPrice")) map["renewalPrice"] else 0) as Number).toLong(),
             transferStatus = DomainTransferStatusEnum.values().find { it.value == (map["transferStatus"] as? String) },
-            registrantVerificationEmail = map["registrantVerificationEmail"] as? String,
-            registrantVerificationDeadline = map["registrantVerificationDeadline"] as? String,
             teamId = (if (map.containsKey("teamId")) map["teamId"] else "") as String,
             dnsRecords = ((if (map.containsKey("dnsRecords")) map["dnsRecords"] else listOf<Any?>()) as List<Map<String, Any>>).map { DnsRecord.from(map = it) },
         )

@@ -22,9 +22,6 @@ val response = waf.updateChallengeRule(
     conditions = listOf(), // optional
     difficulty = 1, // optional
     ttl = 900, // optional
-    password = "password", // optional
-    attempts = 1, // optional
-    attemptsInterval = 60, // optional
     schedule = mapOf( "a" to "b" ) // optional
 )
 ```

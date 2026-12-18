@@ -172,7 +172,7 @@ class Waf(client: Client) : Service(client) {
     }
 
     /**
-     * Create a challenge WAF rule. Use `difficulty` (1 easiest to 5 hardest) to tune the client-side proof-of-work cost, and `ttl` to control how long, in seconds, a visitor stays cleared after passing the challenge before being challenged again. Set `challengeType` to `password` and pass `password` (8 to 256 characters) to ask visitors for a password instead. On a password challenge, `attempts` (1 to 100) sets how many wrong passwords one visitor (per IP) may try before waiting, and `attemptsInterval` (60 to 86400) sets the window, in seconds, those attempts are counted over. They default to 10 attempts per 300 seconds. Password challenges apply to sites and functions only, not the API. Only a hash of the password is stored, and responses never include it. Conditions can match request attributes including `ip` (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`, `path`, `host`, `country`, `continent`, `headers.<name>`, `query.<key>`, `queryKeys`, `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`, `osVersion`, `browser`, and `browserVersion`. Conditions on `city` and `state` require the premium Geo DB addon.
+     * Create a challenge WAF rule. Use `difficulty` (1 easiest to 5 hardest) to tune the client-side proof-of-work cost, and `ttl` to control how long, in seconds, a visitor stays cleared after passing the challenge before being challenged again. Conditions can match request attributes including `ip` (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`, `path`, `host`, `country`, `continent`, `headers.<name>`, `query.<key>`, `queryKeys`, `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`, `osVersion`, `browser`, and `browserVersion`. Conditions on `city` and `state` require the premium Geo DB addon.
      *
      *
      * @param ruleId Rule ID. Choose a custom ID or pass `ID.unique()` to generate a unique one.
@@ -184,11 +184,8 @@ class Waf(client: Client) : Service(client) {
      * @param priority Evaluation priority. Lower numbers run earlier.
      * @param enabled Set to false to create the rule in a disabled state.
      * @param conditions Array of condition strings generated using the WAF Condition builder. Maximum of 100 conditions are allowed, each 4096 characters long.
-     * @param difficulty Challenge difficulty from 1 (easiest) to 5 (hardest). Higher values demand more client-side proof-of-work. Ignored for password challenges.
+     * @param difficulty Challenge difficulty from 1 (easiest) to 5 (hardest). Higher values demand more client-side proof-of-work.
      * @param ttl How long, in seconds, a visitor stays cleared after passing the challenge before being challenged again.
-     * @param password Password visitors enter to pass the challenge, 8 to 256 characters. Required when `challengeType` is `password`, and only accepted then. Only a hash is stored.
-     * @param attempts How many wrong passwords one visitor (per IP) may try before waiting, from 1 to 100. Only accepted for password challenges; defaults to 10.
-     * @param attemptsInterval The window, in seconds, those attempts are counted over, from 60 to 86400. Only accepted for password challenges; defaults to 300.
      * @param schedule When the rule is active: mode, days, interval, anchor, startTime and endTime (HH:MM), and an optional IANA timezone (UTC by default). Leave out for always on; on update, leave out to keep the current schedule and pass an empty object to remove it.
      * @return [io.appwrite.models.WafRuleChallenge]
      */
@@ -206,9 +203,6 @@ class Waf(client: Client) : Service(client) {
         conditions: List<String>? = null,
         difficulty: Long? = null,
         ttl: Long? = null,
-        password: String? = null,
-        attempts: Long? = null,
-        attemptsInterval: Long? = null,
         schedule: Map<String, Any?>? = null,
     ): io.appwrite.models.WafRuleChallenge {
         val apiPath = "/waf/rules/challenge"
@@ -224,9 +218,6 @@ class Waf(client: Client) : Service(client) {
             "conditions" to conditions,
             "difficulty" to difficulty,
             "ttl" to ttl,
-            "password" to password,
-            "attempts" to attempts,
-            "attemptsInterval" to attemptsInterval,
             "schedule" to schedule,
         )
         val apiHeaders = mutableMapOf<String, String>(
@@ -248,7 +239,7 @@ class Waf(client: Client) : Service(client) {
     }
 
     /**
-     * Update a challenge WAF rule. Use `difficulty` (1 easiest to 5 hardest) to tune the client-side proof-of-work cost, and `ttl` to control how long, in seconds, a visitor stays cleared after passing the challenge before being challenged again. Set `challengeType` to `password` and pass `password` (8 to 256 characters) to ask visitors for a password instead. On a password challenge, leave `password` out to keep the current one or send a new one to replace it. `attempts` (1 to 100) sets how many wrong passwords one visitor (per IP) may try before waiting, and `attemptsInterval` (60 to 86400) sets the window, in seconds, those attempts are counted over. Leave them out to keep the current values; a rule switched to `password` without them gets 10 attempts per 300 seconds. Password challenges apply to sites and functions only, not the API. Only a hash of the password is stored, and responses never include it. Conditions can match request attributes including `ip` (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`, `path`, `host`, `country`, `continent`, `headers.<name>`, `query.<key>`, `queryKeys`, `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`, `osVersion`, `browser`, and `browserVersion`. Conditions on `city` and `state` require the premium Geo DB addon.
+     * Update a challenge WAF rule. Use `difficulty` (1 easiest to 5 hardest) to tune the client-side proof-of-work cost, and `ttl` to control how long, in seconds, a visitor stays cleared after passing the challenge before being challenged again. Conditions can match request attributes including `ip` (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`, `path`, `host`, `country`, `continent`, `headers.<name>`, `query.<key>`, `queryKeys`, `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`, `osVersion`, `browser`, and `browserVersion`. Conditions on `city` and `state` require the premium Geo DB addon.
      *
      *
      * @param ruleId Rule ID.
@@ -260,11 +251,8 @@ class Waf(client: Client) : Service(client) {
      * @param priority Evaluation priority. Lower numbers run earlier.
      * @param enabled Set to false to disable the rule.
      * @param conditions Array of condition strings generated using the WAF Condition builder. Maximum of 100 conditions are allowed, each 4096 characters long.
-     * @param difficulty Challenge difficulty from 1 (easiest) to 5 (hardest). Higher values demand more client-side proof-of-work. Ignored for password challenges.
+     * @param difficulty Challenge difficulty from 1 (easiest) to 5 (hardest). Higher values demand more client-side proof-of-work.
      * @param ttl How long, in seconds, a visitor stays cleared after passing the challenge before being challenged again.
-     * @param password Password visitors enter to pass the challenge, 8 to 256 characters. Only accepted for password challenges. Leave out to keep the current password; required when switching to `password`. Only a hash is stored.
-     * @param attempts How many wrong passwords one visitor (per IP) may try before waiting, from 1 to 100. Only accepted for password challenges. Leave out to keep the current value; switching to `password` without it uses 10.
-     * @param attemptsInterval The window, in seconds, those attempts are counted over, from 60 to 86400. Only accepted for password challenges. Leave out to keep the current value; switching to `password` without it uses 300.
      * @param schedule When the rule is active: mode, days, interval, anchor, startTime and endTime (HH:MM), and an optional IANA timezone (UTC by default). Leave out for always on; on update, leave out to keep the current schedule and pass an empty object to remove it.
      * @return [io.appwrite.models.WafRuleChallenge]
      */
@@ -282,9 +270,6 @@ class Waf(client: Client) : Service(client) {
         conditions: List<String>? = null,
         difficulty: Long? = null,
         ttl: Long? = null,
-        password: String? = null,
-        attempts: Long? = null,
-        attemptsInterval: Long? = null,
         schedule: Map<String, Any?>? = null,
     ): io.appwrite.models.WafRuleChallenge {
         if (ruleId.isEmpty()) {
@@ -304,9 +289,6 @@ class Waf(client: Client) : Service(client) {
             "conditions" to conditions,
             "difficulty" to difficulty,
             "ttl" to ttl,
-            "password" to password,
-            "attempts" to attempts,
-            "attemptsInterval" to attemptsInterval,
             "schedule" to schedule,
         )
         val apiHeaders = mutableMapOf<String, String>(

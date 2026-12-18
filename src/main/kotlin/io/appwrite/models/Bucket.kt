@@ -56,7 +56,7 @@ data class Bucket(
     val enabled: Boolean,
 
     /**
-     * Maximum file size supported in bytes. A value of 0 uses the server or plan limit.
+     * Maximum file size supported.
      */
     @SerializedName("maximumFileSize")
     val maximumFileSize: Long,

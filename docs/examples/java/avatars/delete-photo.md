@@ -13,7 +13,6 @@ Avatars avatars = new Avatars(client);
 
 try {
     avatars.deletePhoto(
-        "<USER_ID>", // userId (optional)
         new CoroutineCallback<>((result, error) -> {
             if (error != null) {
                 error.printStackTrace();

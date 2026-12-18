@@ -18,6 +18,10 @@ try {
         10L, // maxConnections (optional)
         1L, // defaultPoolSize (optional)
         false, // readWriteSplitting (optional)
+        "<POOLER_CPU_REQUEST>", // poolerCpuRequest (optional)
+        "<POOLER_CPU_LIMIT>", // poolerCpuLimit (optional)
+        "<POOLER_MEMORY_REQUEST>", // poolerMemoryRequest (optional)
+        "<POOLER_MEMORY_LIMIT>", // poolerMemoryLimit (optional)
         new CoroutineCallback<>((result, error) -> {
             if (error != null) {
                 error.printStackTrace();

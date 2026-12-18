@@ -9,34 +9,16 @@ enum class AlertMetric(val value: String) {
     NETWORK_INBOUND("network.inbound"),
     @SerializedName("network.outbound")
     NETWORK_OUTBOUND("network.outbound"),
-    @SerializedName("network.bandwidth")
-    NETWORK_BANDWIDTH("network.bandwidth"),
     @SerializedName("executions")
     EXECUTIONS("executions"),
     @SerializedName("executions.mbSeconds")
     EXECUTIONS_MBSECONDS("executions.mbSeconds"),
-    @SerializedName("functions.executions")
-    FUNCTIONS_EXECUTIONS("functions.executions"),
-    @SerializedName("sites.executions")
-    SITES_EXECUTIONS("sites.executions"),
-    @SerializedName("compute.mbSeconds")
-    COMPUTE_MBSECONDS("compute.mbSeconds"),
-    @SerializedName("functions.mbSeconds")
-    FUNCTIONS_MBSECONDS("functions.mbSeconds"),
-    @SerializedName("sites.mbSeconds")
-    SITES_MBSECONDS("sites.mbSeconds"),
     @SerializedName("realtime.connections")
     REALTIME_CONNECTIONS("realtime.connections"),
-    @SerializedName("realtime.messages.sent")
-    REALTIME_MESSAGES_SENT("realtime.messages.sent"),
-    @SerializedName("realtime.bandwidth")
-    REALTIME_BANDWIDTH("realtime.bandwidth"),
     @SerializedName("webhooks.events.sent")
     WEBHOOKS_EVENTS_SENT("webhooks.events.sent"),
     @SerializedName("webhooks.events.failed")
     WEBHOOKS_EVENTS_FAILED("webhooks.events.failed"),
-    @SerializedName("webhooks")
-    WEBHOOKS("webhooks"),
     @SerializedName("users.mau")
     USERS_MAU("users.mau"),
     @SerializedName("auth.method.phone")
@@ -47,10 +29,6 @@ enum class AlertMetric(val value: String) {
     DATABASES_OPERATIONS_READS("databases.operations.reads"),
     @SerializedName("databases.operations.writes")
     DATABASES_OPERATIONS_WRITES("databases.operations.writes"),
-    @SerializedName("collections")
-    COLLECTIONS("collections"),
-    @SerializedName("documents")
-    DOCUMENTS("documents"),
     @SerializedName("databases.storage")
     DATABASES_STORAGE("databases.storage"),
     @SerializedName("storage")
@@ -63,20 +41,8 @@ enum class AlertMetric(val value: String) {
     MESSAGES_SMS_SENT("messages.sms.sent"),
     @SerializedName("messages.failed")
     MESSAGES_FAILED("messages.failed"),
-    @SerializedName("topics")
-    TOPICS("topics"),
     @SerializedName("avatars.screenshotsGenerated")
     AVATARS_SCREENSHOTSGENERATED("avatars.screenshotsGenerated"),
-    @SerializedName("renditions.success")
-    RENDITIONS_SUCCESS("renditions.success"),
-    @SerializedName("renditions.failed")
-    RENDITIONS_FAILED("renditions.failed"),
-    @SerializedName("videos.mbSeconds")
-    VIDEOS_MBSECONDS("videos.mbSeconds"),
-    @SerializedName("videos")
-    VIDEOS("videos"),
-    @SerializedName("videos.storage")
-    VIDEOS_STORAGE("videos.storage"),
     @SerializedName("dedicatedDatabases.cpu")
     DEDICATEDDATABASES_CPU("dedicatedDatabases.cpu"),
     @SerializedName("dedicatedDatabases.memory")
@@ -91,20 +57,10 @@ enum class AlertMetric(val value: String) {
     DEDICATEDDATABASES_IOPSREAD("dedicatedDatabases.iopsRead"),
     @SerializedName("dedicatedDatabases.iopsWrite")
     DEDICATEDDATABASES_IOPSWRITE("dedicatedDatabases.iopsWrite"),
-    @SerializedName("files.imagesTransformed")
-    FILES_IMAGESTRANSFORMED("files.imagesTransformed"),
     @SerializedName("analytics.events")
     ANALYTICS_EVENTS("analytics.events"),
     @SerializedName("analytics.pageviews")
     ANALYTICS_PAGEVIEWS("analytics.pageviews"),
-    @SerializedName("sandboxes.mbSeconds")
-    SANDBOXES_MBSECONDS("sandboxes.mbSeconds"),
-    @SerializedName("sandboxes.created")
-    SANDBOXES_CREATED("sandboxes.created"),
-    @SerializedName("sandboxes")
-    SANDBOXES("sandboxes"),
-    @SerializedName("sandboxes.storage")
-    SANDBOXES_STORAGE("sandboxes.storage"),
     @SerializedName("billing.budgetUsed")
     BILLING_BUDGETUSED("billing.budgetUsed");
 

@@ -43,6 +43,30 @@ data class DedicatedDatabasePooler(
     @SerializedName("readWriteSplitting")
     val readWriteSplitting: Boolean,
 
+    /**
+     * Effective CPU request applied to the pooler sidecar container (Kubernetes quantity). Returns the proportional default (5% of DB CPU, floor 100m) unless overridden.
+     */
+    @SerializedName("poolerCpuRequest")
+    val poolerCpuRequest: String,
+
+    /**
+     * Effective CPU limit applied to the pooler sidecar container (Kubernetes quantity). Returns the proportional default (10% of DB CPU, floor 200m) unless overridden.
+     */
+    @SerializedName("poolerCpuLimit")
+    val poolerCpuLimit: String,
+
+    /**
+     * Effective memory request applied to the pooler sidecar container (Kubernetes quantity). Returns the proportional default (7.5% of DB memory, floor 64Mi) unless overridden.
+     */
+    @SerializedName("poolerMemoryRequest")
+    val poolerMemoryRequest: String,
+
+    /**
+     * Effective memory limit applied to the pooler sidecar container (Kubernetes quantity). Returns the proportional default (15% of DB memory, floor 128Mi) unless overridden.
+     */
+    @SerializedName("poolerMemoryLimit")
+    val poolerMemoryLimit: String,
+
 ) {
     fun toMap(): Map<String, Any?> = mapOf(
         "enabled" to enabled as Any,
@@ -51,6 +75,10 @@ data class DedicatedDatabasePooler(
         "defaultPoolSize" to defaultPoolSize as Any,
         "port" to port as Any,
         "readWriteSplitting" to readWriteSplitting as Any,
+        "poolerCpuRequest" to poolerCpuRequest as Any,
+        "poolerCpuLimit" to poolerCpuLimit as Any,
+        "poolerMemoryRequest" to poolerMemoryRequest as Any,
+        "poolerMemoryLimit" to poolerMemoryLimit as Any,
     )
 
     companion object {
@@ -64,6 +92,10 @@ data class DedicatedDatabasePooler(
             defaultPoolSize = ((if (map.containsKey("defaultPoolSize")) map["defaultPoolSize"] else 20) as Number).toLong(),
             port = ((if (map.containsKey("port")) map["port"] else 6432) as Number).toLong(),
             readWriteSplitting = (if (map.containsKey("readWriteSplitting")) map["readWriteSplitting"] else false) as Boolean,
+            poolerCpuRequest = (if (map.containsKey("poolerCpuRequest")) map["poolerCpuRequest"] else "") as String,
+            poolerCpuLimit = (if (map.containsKey("poolerCpuLimit")) map["poolerCpuLimit"] else "") as String,
+            poolerMemoryRequest = (if (map.containsKey("poolerMemoryRequest")) map["poolerMemoryRequest"] else "") as String,
+            poolerMemoryLimit = (if (map.containsKey("poolerMemoryLimit")) map["poolerMemoryLimit"] else "") as String,
         )
     }
 }

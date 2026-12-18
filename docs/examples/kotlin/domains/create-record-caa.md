@@ -14,7 +14,7 @@ val response = domains.createRecordCAA(
     domainId = "<DOMAIN_ID>",
     name = "",
     value = "",
-    ttl = 1, // optional
+    ttl = 1,
     comment = "<COMMENT>" // optional
 )
 ```

@@ -43,12 +43,6 @@ data class Team<T>(
     @SerializedName("prefs")
     val prefs: Preferences<T>,
 
-    /**
-     * Whether members on the team's verified domains must reach it through single sign-on. Owners are exempt and can always sign in with any method.
-     */
-    @SerializedName("ssoRequired")
-    val ssoRequired: Boolean,
-
 ) {
     fun toMap(): Map<String, Any?> = mapOf(
         "\$id" to id as Any,
@@ -57,7 +51,6 @@ data class Team<T>(
         "name" to name as Any,
         "total" to total as Any,
         "prefs" to prefs.toMap() as Any,
-        "ssoRequired" to ssoRequired as Any,
     )
 
     companion object {
@@ -68,7 +61,6 @@ data class Team<T>(
             name: String,
             total: Long,
             prefs: Preferences<Map<String, Any>>,
-            ssoRequired: Boolean,
         ) = Team<Map<String, Any>>(
             id,
             createdAt,
@@ -76,7 +68,6 @@ data class Team<T>(
             name,
             total,
             prefs,
-            ssoRequired,
         )
 
         @Suppress("UNCHECKED_CAST")
@@ -90,7 +81,6 @@ data class Team<T>(
             name = (if (map.containsKey("name")) map["name"] else "") as String,
             total = ((if (map.containsKey("total")) map["total"] else 0) as Number).toLong(),
             prefs = Preferences.from(map = map["prefs"] as Map<String, Any>, nestedType),
-            ssoRequired = (if (map.containsKey("ssoRequired")) map["ssoRequired"] else false) as Boolean,
         )
     }
 }

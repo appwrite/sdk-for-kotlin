@@ -65,7 +65,7 @@ data class ProxyRule(
     val deploymentId: String,
 
     /**
-     * Type of deployment resource: function, site, dedicatedDatabase, or sandbox.
+     * Type of deployment resource: function, site, or dedicatedDatabase.
      */
     @SerializedName("deploymentResourceType")
     var deploymentResourceType: ProxyRuleDeploymentResourceType?,
@@ -113,12 +113,6 @@ data class ProxyRule(
     val certificateStatus: String,
 
     /**
-     * DNS records the domain was last verified against, with what DNS returned for each. The CAA record, when listed, is required. CNAME, A and AAAA records are alternatives: the domain is verified when any one of them is. A TXT ownership record is listed once another project tried to add the domain: while it is required, the domain verifies only when the TXT record also resolves to this project. Empty until the domain is first checked.
-     */
-    @SerializedName("records")
-    var records: List<ProxyRuleRecord>?,
-
-    /**
      * Ingress protocol for the rule.
      */
     @SerializedName("protocol")
@@ -143,7 +137,6 @@ data class ProxyRule(
         "renewAt" to renewAt as Any,
         "expireAt" to expireAt as Any,
         "certificateStatus" to certificateStatus as Any,
-        "records" to records?.map { it.toMap() } as Any?,
         "protocol" to protocol.value as Any,
     )
 
@@ -169,7 +162,6 @@ data class ProxyRule(
             renewAt = map["renewAt"] as String,
             expireAt = (if (map.containsKey("expireAt")) map["expireAt"] else "") as String,
             certificateStatus = (if (map.containsKey("certificateStatus")) map["certificateStatus"] else "") as String,
-            records = (map["records"] as? List<Map<String, Any>>)?.map { ProxyRuleRecord.from(map = it) },
             protocol = ProxyRuleProtocol.values().find { it.value == (if (map.containsKey("protocol")) map["protocol"] else "http") as String }!!,
         )
     }

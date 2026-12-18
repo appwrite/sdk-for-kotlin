@@ -2,7 +2,6 @@
 import io.appwrite.Client;
 import io.appwrite.coroutines.CoroutineCallback;
 import io.appwrite.exceptions.AppwriteException;
-import io.appwrite.Query;
 import io.appwrite.services.TablesDB;
 import java.util.List;
 
@@ -17,9 +16,7 @@ try {
     tablesDB.deleteRows(
         "<DATABASE_ID>", // databaseId
         "<TABLE_ID>", // tableId
-        List.of(
-            Query.equal("$id", "<ROW_ID>")
-        ), // queries (optional)
+        List.of("{\"method\":\"equal\", \"attribute\":\"$id\", \"values\":[\"<ROW_ID>\"]}"), // queries (optional)
         "<TRANSACTION_ID>", // transactionId (optional)
         new CoroutineCallback<>((result, error) -> {
             if (error != null) {

@@ -11,7 +11,6 @@ val client = Client()
 val locale = Locale(client)
 
 val response = locale.listCountriesEU(
-    total = false, // optional
-    queries = listOf() // optional
+    total = false // optional
 )
 ```

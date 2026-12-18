@@ -63,14 +63,14 @@ class Functions(client: Client) : Service(client) {
      * @param schedule Schedule CRON syntax. Cannot be combined with interval.
      * @param timeout Function maximum execution time in seconds.
      * @param enabled Is function enabled? When set to 'disabled', users cannot access the function but Server SDKs with and API key can still access the function. No data is lost when this is toggled.
-     * @param logging When disabled, executions will exclude logs and errors, and will be slightly faster. Disabled by default.
+     * @param logging When disabled, executions will exclude logs and errors, and will be slightly faster.
      * @param entrypoint Entrypoint File. This path is relative to the "providerRootDirectory".
      * @param commands Build Commands.
      * @param scopes List of scopes allowed for API key auto-generated for every execution. Maximum of 200 scopes are allowed.
      * @param installationId Appwrite Installation ID for VCS (Version Control System) deployment.
      * @param providerRepositoryId Repository ID of the repo linked to the function.
      * @param providerBranch Production branch for the repo linked to the function.
-     * @param providerSilentMode Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, no comments or checks are posted to commits and pull requests.
+     * @param providerSilentMode Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, comments will not be made on commits and pull requests.
      * @param providerRootDirectory Path to function code in the linked repo.
      * @param providerBranches List of branch name patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all branches.
      * @param providerPaths List of file path patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all file changes.
@@ -79,10 +79,6 @@ class Functions(client: Client) : Service(client) {
      * @param deploymentRetention Days to keep non-active deployments before deletion. Value 0 keeps all deployments unless the server applies a default retention.
      * @param interval Minutes between scheduled executions. Appwrite picks when within each interval the function runs. Use 0 to disable. Cannot be combined with schedule.
      * @param description Optional description for the function.
-     * @param providerComments Post a build summary on pull requests for the repo linked to the function. Commit statuses are still reported when disabled. Ignored in silent mode.
-     * @param providerDeployments Deploy every push that matches the branch and path rules for the repo linked to the function. When disabled, deploy manually.
-     * @param providerStatuses Report the build status on each commit for the repo linked to the function. Ignored in silent mode.
-     * @param framework Web framework the function runs, such as `express`. The function's code is then an app of that framework, listening on the `PORT` environment variable. Leave empty for a function written for the Appwrite runtime.
      * @return [io.appwrite.models.Function]
      */
     @JvmOverloads
@@ -112,10 +108,6 @@ class Functions(client: Client) : Service(client) {
         deploymentRetention: Long? = null,
         interval: Long? = null,
         description: String? = null,
-        providerComments: Boolean? = null,
-        providerDeployments: Boolean? = null,
-        providerStatuses: Boolean? = null,
-        framework: String? = null,
     ): io.appwrite.models.Function {
         val apiPath = "/functions"
         val apiParams = mutableMapOf<String, Any?>(
@@ -143,10 +135,6 @@ class Functions(client: Client) : Service(client) {
             "deploymentRetention" to deploymentRetention,
             "interval" to interval,
             "description" to description,
-            "providerComments" to providerComments,
-            "providerDeployments" to providerDeployments,
-            "providerStatuses" to providerStatuses,
-            "framework" to framework,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
@@ -167,57 +155,19 @@ class Functions(client: Client) : Service(client) {
     }
 
     /**
-     * List the web frameworks functions can run on this server, such as Express, with the runtimes each one supports.
-     *
-     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: key, name, runtimes
-     * @param total When set to false, the total count returned will be 0 and will not be calculated.
-     * @return [io.appwrite.models.FunctionFrameworkList]
-     */
-    @JvmOverloads
-    @Throws(AppwriteException::class)
-    suspend fun listFrameworks(
-        queries: List<String>? = null,
-        total: Boolean? = null,
-    ): io.appwrite.models.FunctionFrameworkList {
-        val apiPath = "/functions/frameworks"
-        val apiParams = mutableMapOf<String, Any?>(
-            "queries" to queries,
-            "total" to total,
-        )
-        val apiHeaders = mutableMapOf<String, String>(
-            "X-Appwrite-Project" to client.config["project"].orEmpty(),
-            "accept" to "application/json",
-        )
-        val converter: (Any) -> io.appwrite.models.FunctionFrameworkList = {
-            io.appwrite.models.FunctionFrameworkList.from(map = it as Map<String, Any>)
-        }
-        return client.call(
-            "GET",
-            apiPath,
-            apiHeaders,
-            apiParams,
-            responseType = io.appwrite.models.FunctionFrameworkList::class.java,
-            converter,
-        )
-    }
-
-    /**
      * Get a list of all runtimes that are currently active on your instance.
      *
      * @param total When set to false, the total count returned will be 0 and will not be calculated.
-     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: key, name, version, base, image, logo, supports
      * @return [io.appwrite.models.RuntimeList]
      */
     @JvmOverloads
     @Throws(AppwriteException::class)
     suspend fun listRuntimes(
         total: Boolean? = null,
-        queries: List<String>? = null,
     ): io.appwrite.models.RuntimeList {
         val apiPath = "/functions/runtimes"
         val apiParams = mutableMapOf<String, Any?>(
             "total" to total,
-            "queries" to queries,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
@@ -323,7 +273,7 @@ class Functions(client: Client) : Service(client) {
      * @param installationId Appwrite Installation ID for VCS (Version Controle System) deployment.
      * @param providerRepositoryId Repository ID of the repo linked to the function
      * @param providerBranch Production branch for the repo linked to the function
-     * @param providerSilentMode Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, no comments or checks are posted to commits and pull requests.
+     * @param providerSilentMode Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, comments will not be made on commits and pull requests.
      * @param providerRootDirectory Path to function code in the linked repo.
      * @param providerBranches List of branch name patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all branches.
      * @param providerPaths List of file path patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all file changes.
@@ -332,10 +282,6 @@ class Functions(client: Client) : Service(client) {
      * @param deploymentRetention Days to keep non-active deployments before deletion. Value 0 keeps all deployments unless the server applies a default retention.
      * @param interval Minutes between scheduled executions. Appwrite picks when within each interval the function runs. Use 0 to disable. Cannot be combined with schedule. When omitted, the current interval is kept unless schedule is set.
      * @param description Optional description for the function.
-     * @param providerComments Post a build summary on pull requests for the repo linked to the function. Commit statuses are still reported when disabled. Ignored in silent mode.
-     * @param providerDeployments Deploy every push that matches the branch and path rules for the repo linked to the function. When disabled, deploy manually.
-     * @param providerStatuses Report the build status on each commit for the repo linked to the function. Ignored in silent mode.
-     * @param framework Web framework the function runs, such as `express`. The function's code is then an app of that framework, listening on the `PORT` environment variable. Set to an empty string for a function written for the Appwrite runtime.
      * @param emailEnabled Enable inbound email triggering for this function. When false or omitted on create, SMTP recipients are rejected. Opt-in; default is off.
      * @return [io.appwrite.models.Function]
      */
@@ -366,10 +312,6 @@ class Functions(client: Client) : Service(client) {
         deploymentRetention: Long? = null,
         interval: Long? = null,
         description: String? = null,
-        providerComments: Boolean? = null,
-        providerDeployments: Boolean? = null,
-        providerStatuses: Boolean? = null,
-        framework: String? = null,
         emailEnabled: Boolean? = null,
     ): io.appwrite.models.Function {
         if (functionId.isEmpty()) {
@@ -402,10 +344,6 @@ class Functions(client: Client) : Service(client) {
             "deploymentRetention" to deploymentRetention,
             "interval" to interval,
             "description" to description,
-            "providerComments" to providerComments,
-            "providerDeployments" to providerDeployments,
-            "providerStatuses" to providerStatuses,
-            "framework" to framework,
             "emailEnabled" to emailEnabled,
         )
         val apiHeaders = mutableMapOf<String, String>(
@@ -544,12 +482,12 @@ class Functions(client: Client) : Service(client) {
     /**
      * Create a new function code deployment. Use this endpoint to upload a new version of your code function. To execute your newly uploaded code, you'll need to update the function's deployment to use your new deployment UID.
      *
-     * This endpoint accepts a tar or tar.gz file containing your code. Make sure to include any dependencies your code has within the archive. You can learn more about code packaging in the [Appwrite Cloud Functions tutorial](https://appwrite.io/docs/functions).
+     * This endpoint accepts a tar.gz file compressed with your code. Make sure to include any dependencies your code has within the compressed file. You can learn more about code packaging in the [Appwrite Cloud Functions tutorial](https://appwrite.io/docs/functions).
      *
      * Use the "command" param to set the entrypoint used to execute your code.
      *
      * @param functionId Function ID.
-     * @param code Tar or gzip-compressed tar file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory.
+     * @param code Gzip file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory.
      * @param activate Automatically activate the deployment when it is finished building.
      * @param entrypoint Entrypoint File.
      * @param commands Build Commands.

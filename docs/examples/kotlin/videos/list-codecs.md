@@ -10,8 +10,5 @@ val client = Client()
 
 val videos = Videos(client)
 
-val response = videos.listCodecs(
-    queries = listOf(), // optional
-    total = false // optional
-)
+val response = videos.listCodecs()
 ```

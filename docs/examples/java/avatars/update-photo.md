@@ -15,7 +15,6 @@ Avatars avatars = new Avatars(client);
 try {
     avatars.updatePhoto(
         InputFile.fromPath("file.png"), // file
-        "<USER_ID>", // userId (optional)
         new CoroutineCallback<>((result, error) -> {
             if (error != null) {
                 error.printStackTrace();

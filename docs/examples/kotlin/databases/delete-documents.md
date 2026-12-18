@@ -2,7 +2,6 @@
 import io.appwrite.Client
 import io.appwrite.coroutines.CoroutineCallback
 import io.appwrite.services.Databases
-import io.appwrite.Query
 
 val client = Client()
     .setEndpoint("https://<REGION>.cloud.appwrite.io/v1") // Your API Endpoint
@@ -14,9 +13,7 @@ val databases = Databases(client)
 val response = databases.deleteDocuments(
     databaseId = "<DATABASE_ID>",
     collectionId = "<COLLECTION_ID>",
-    queries = listOf(
-        Query.equal("\$id", "<DOCUMENT_ID>")
-    ), // optional
+    queries = listOf("{\"method\":\"equal\", \"attribute\":\"\$id\", \"values\":[\"<DOCUMENT_ID>\"]}"), // optional
     transactionId = "<TRANSACTION_ID>" // optional
 )
 ```

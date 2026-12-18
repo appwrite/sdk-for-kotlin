@@ -76,7 +76,7 @@ class Project(client: Client) : Service(client) {
     /**
      * Update properties of a specific auth method. Use this endpoint to enable or disable a method in your project.
      *
-     * @param methodId Auth Method ID. Possible values: email-password,magic-url,email-otp,anonymous,invites,jwt,phone,passkey,qr,ldap
+     * @param methodId Auth Method ID. Possible values: email-password,magic-url,email-otp,anonymous,invites,jwt,phone,passkey,ldap
      * @param enabled Auth method status.
      * @return [io.appwrite.models.Project<T>]
      */
@@ -113,7 +113,7 @@ class Project(client: Client) : Service(client) {
     /**
      * Update properties of a specific auth method. Use this endpoint to enable or disable a method in your project.
      *
-     * @param methodId Auth Method ID. Possible values: email-password,magic-url,email-otp,anonymous,invites,jwt,phone,passkey,qr,ldap
+     * @param methodId Auth Method ID. Possible values: email-password,magic-url,email-otp,anonymous,invites,jwt,phone,passkey,ldap
      * @param enabled Auth method status.
      * @return [io.appwrite.models.Project<T>]
      */
@@ -888,7 +888,7 @@ class Project(client: Client) : Service(client) {
     /**
      * Get a list of all OAuth2 providers supported by the server, along with the project's configuration for each. Credential fields are write-only and always returned empty.
      *
-     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: $id, enabled
+     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Only supported methods are limit and offset
      * @param total When set to false, the total count returned will be 0 and will not be calculated.
      * @return [io.appwrite.models.OAuth2ProviderList]
      */
@@ -1354,45 +1354,6 @@ class Project(client: Client) : Service(client) {
     }
 
     /**
-     * Update the project OAuth2 Bird configuration.
-     *
-     * @param clientId 'Client ID' of Bird OAuth2 app. For example: oac_01m7sv000000000000008r9qt6
-     * @param clientSecret 'Client Secret' of Bird OAuth2 app. For example: D6XGgt0000000000000000000000000000000l7JvQ8
-     * @param enabled OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid.
-     * @return [io.appwrite.models.OAuth2Bird]
-     */
-    @JvmOverloads
-    @Throws(AppwriteException::class)
-    suspend fun updateOAuth2Bird(
-        clientId: String? = null,
-        clientSecret: String? = null,
-        enabled: Boolean? = null,
-    ): io.appwrite.models.OAuth2Bird {
-        val apiPath = "/project/oauth2/bird"
-        val apiParams = mutableMapOf<String, Any?>(
-            "clientId" to clientId,
-            "clientSecret" to clientSecret,
-            "enabled" to enabled,
-        )
-        val apiHeaders = mutableMapOf<String, String>(
-            "X-Appwrite-Project" to client.config["project"].orEmpty(),
-            "content-type" to "application/json",
-            "accept" to "application/json",
-        )
-        val converter: (Any) -> io.appwrite.models.OAuth2Bird = {
-            io.appwrite.models.OAuth2Bird.from(map = it as Map<String, Any>)
-        }
-        return client.call(
-            "PATCH",
-            apiPath,
-            apiHeaders,
-            apiParams,
-            responseType = io.appwrite.models.OAuth2Bird::class.java,
-            converter,
-        )
-    }
-
-    /**
      * Update the project OAuth2 Bitbucket configuration.
      *
      * @param key 'Key' of Bitbucket OAuth2 app. For example: Knt70000000000ByRc
@@ -1505,48 +1466,6 @@ class Project(client: Client) : Service(client) {
             apiHeaders,
             apiParams,
             responseType = io.appwrite.models.OAuth2Box::class.java,
-            converter,
-        )
-    }
-
-    /**
-     * Update the project OAuth2 Clerk configuration.
-     *
-     * @param clientId 'Client ID' of Clerk OAuth2 app. For example: 0000000000000000
-     * @param clientSecret 'Client Secret' of Clerk OAuth2 app. For example: 00000000000000000000000000000000
-     * @param endpoint Frontend API domain of the Clerk instance. For example: clerk.example.com
-     * @param enabled OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid.
-     * @return [io.appwrite.models.OAuth2Clerk]
-     */
-    @JvmOverloads
-    @Throws(AppwriteException::class)
-    suspend fun updateOAuth2Clerk(
-        clientId: String? = null,
-        clientSecret: String? = null,
-        endpoint: String? = null,
-        enabled: Boolean? = null,
-    ): io.appwrite.models.OAuth2Clerk {
-        val apiPath = "/project/oauth2/clerk"
-        val apiParams = mutableMapOf<String, Any?>(
-            "clientId" to clientId,
-            "clientSecret" to clientSecret,
-            "endpoint" to endpoint,
-            "enabled" to enabled,
-        )
-        val apiHeaders = mutableMapOf<String, String>(
-            "X-Appwrite-Project" to client.config["project"].orEmpty(),
-            "content-type" to "application/json",
-            "accept" to "application/json",
-        )
-        val converter: (Any) -> io.appwrite.models.OAuth2Clerk = {
-            io.appwrite.models.OAuth2Clerk.from(map = it as Map<String, Any>)
-        }
-        return client.call(
-            "PATCH",
-            apiPath,
-            apiHeaders,
-            apiParams,
-            responseType = io.appwrite.models.OAuth2Clerk::class.java,
             converter,
         )
     }
@@ -3139,45 +3058,6 @@ class Project(client: Client) : Service(client) {
     }
 
     /**
-     * Update the project OAuth2 Supabase configuration.
-     *
-     * @param clientId 'Client ID' of Supabase OAuth2 app. For example: 00000000-0000-0000-0000-000000000000
-     * @param clientSecret 'Client Secret' of Supabase OAuth2 app. For example: 00000000000000000000000000000000
-     * @param enabled OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid.
-     * @return [io.appwrite.models.OAuth2Supabase]
-     */
-    @JvmOverloads
-    @Throws(AppwriteException::class)
-    suspend fun updateOAuth2Supabase(
-        clientId: String? = null,
-        clientSecret: String? = null,
-        enabled: Boolean? = null,
-    ): io.appwrite.models.OAuth2Supabase {
-        val apiPath = "/project/oauth2/supabase"
-        val apiParams = mutableMapOf<String, Any?>(
-            "clientId" to clientId,
-            "clientSecret" to clientSecret,
-            "enabled" to enabled,
-        )
-        val apiHeaders = mutableMapOf<String, String>(
-            "X-Appwrite-Project" to client.config["project"].orEmpty(),
-            "content-type" to "application/json",
-            "accept" to "application/json",
-        )
-        val converter: (Any) -> io.appwrite.models.OAuth2Supabase = {
-            io.appwrite.models.OAuth2Supabase.from(map = it as Map<String, Any>)
-        }
-        return client.call(
-            "PATCH",
-            apiPath,
-            apiHeaders,
-            apiParams,
-            responseType = io.appwrite.models.OAuth2Supabase::class.java,
-            converter,
-        )
-    }
-
-    /**
      * Update the project OAuth2 TikTok configuration.
      *
      * @param clientId 'Client key' of TikTok OAuth2 app. For example: awz000000000tyw0
@@ -3856,8 +3736,6 @@ class Project(client: Client) : Service(client) {
                 responseMap["\$id"]?.toString() == "strava" -> io.appwrite.models.OAuth2Strava.from(map = responseMap)
                 responseMap["\$id"]?.toString() == "vk" -> io.appwrite.models.OAuth2VK.from(map = responseMap)
                 responseMap["\$id"]?.toString() == "netlify" -> io.appwrite.models.OAuth2Netlify.from(map = responseMap)
-                responseMap["\$id"]?.toString() == "clerk" -> io.appwrite.models.OAuth2Clerk.from(map = responseMap)
-                responseMap["\$id"]?.toString() == "supabase" -> io.appwrite.models.OAuth2Supabase.from(map = responseMap)
                 responseMap["\$id"]?.toString() == "railway" -> io.appwrite.models.OAuth2Railway.from(map = responseMap)
                 responseMap["\$id"]?.toString() == "reddit" -> io.appwrite.models.OAuth2Reddit.from(map = responseMap)
                 responseMap["\$id"]?.toString() == "vercel" -> io.appwrite.models.OAuth2Vercel.from(map = responseMap)
@@ -3867,7 +3745,6 @@ class Project(client: Client) : Service(client) {
                 responseMap["\$id"]?.toString() == "roblox" -> io.appwrite.models.OAuth2Roblox.from(map = responseMap)
                 responseMap["\$id"]?.toString() == "workos" -> io.appwrite.models.OAuth2WorkOS.from(map = responseMap)
                 responseMap["\$id"]?.toString() == "resend" -> io.appwrite.models.OAuth2Resend.from(map = responseMap)
-                responseMap["\$id"]?.toString() == "bird" -> io.appwrite.models.OAuth2Bird.from(map = responseMap)
                 responseMap["\$id"]?.toString() == "cloudflare" -> io.appwrite.models.OAuth2Cloudflare.from(map = responseMap)
                 responseMap["\$id"]?.toString() == "linkedin" -> io.appwrite.models.OAuth2Linkedin.from(map = responseMap)
                 responseMap["\$id"]?.toString() == "disqus" -> io.appwrite.models.OAuth2Disqus.from(map = responseMap)
@@ -3930,7 +3807,7 @@ class Project(client: Client) : Service(client) {
     }
 
     /**
-     * List the platforms and their configurations for the current project. A platform ID missing from this list may still be in use by another project.
+     * Get a list of all platforms in the project. This endpoint returns an array of all platforms and their configurations.
      *
      * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: type, name, hostname, bundleIdentifier, applicationId, packageIdentifierName, packageName
      * @param total When set to false, the total count returned will be 0 and will not be calculated.
@@ -3967,7 +3844,7 @@ class Project(client: Client) : Service(client) {
     /**
      * Create a new Android platform for your project. Use this endpoint to register a new Android platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param platformId Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param platformId Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param name Platform name. Max length: 128 chars.
      * @param applicationId Android application ID. Max length: 256 chars.
      * @param fingerprints SHA-256 fingerprints of the certificates your app is signed with, such as "14:6D:E9:...:2B:6A". Passkeys created in the app are accepted when its signature matches one. Find them under App signing in Play Console, or with `./gradlew signingReport`.
@@ -4055,7 +3932,7 @@ class Project(client: Client) : Service(client) {
     /**
      * Create a new Apple platform for your project. Use this endpoint to register a new Apple platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param platformId Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param platformId Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param name Platform name. Max length: 128 chars.
      * @param bundleIdentifier Apple bundle identifier. Max length: 256 chars.
      * @return [io.appwrite.models.PlatformApple]
@@ -4135,7 +4012,7 @@ class Project(client: Client) : Service(client) {
     /**
      * Create a new Linux platform for your project. Use this endpoint to register a new Linux platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param platformId Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param platformId Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param name Platform name. Max length: 128 chars.
      * @param packageName Linux package name. Max length: 256 chars.
      * @return [io.appwrite.models.PlatformLinux]
@@ -4215,7 +4092,7 @@ class Project(client: Client) : Service(client) {
     /**
      * Create a new web platform for your project. Use this endpoint to register a new platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param platformId Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param platformId Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param name Platform name. Max length: 128 chars.
      * @param hostname Platform web hostname. Max length: 256 chars.
      * @return [io.appwrite.models.PlatformWeb]
@@ -4295,7 +4172,7 @@ class Project(client: Client) : Service(client) {
     /**
      * Create a new Windows platform for your project. Use this endpoint to register a new Windows platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param platformId Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param platformId Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param name Platform name. Max length: 128 chars.
      * @param packageIdentifierName Windows package identifier name. Max length: 256 chars.
      * @return [io.appwrite.models.PlatformWindows]
@@ -4449,7 +4326,7 @@ class Project(client: Client) : Service(client) {
     /**
      * Get a list of all project policies and their current configuration.
      *
-     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: $id
+     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Only supported methods are limit and offset
      * @param total When set to false, the total count returned will be 0 and will not be calculated.
      * @return [io.appwrite.models.PolicyList]
      */
@@ -5526,7 +5403,7 @@ class Project(client: Client) : Service(client) {
     /**
      * Get a policy by its unique ID. This endpoint returns the current configuration for the requested project policy.
      *
-     * @param policyId Policy ID. Can be one of: password-dictionary, password-history, password-strength, password-personal-data, password-pwned, password-rotation, session-alert, session-duration, session-invalidation, session-limit, user-limit, membership-privacy, mfa-factors, deny-aliased-email, deny-disposable-email, deny-free-email, deny-corporate-email, deny-realtime-guests, passkey, account-devices, ai-data.
+     * @param policyId Policy ID. Can be one of: password-dictionary, password-history, password-strength, password-personal-data, password-pwned, password-rotation, session-alert, session-duration, session-invalidation, session-limit, user-limit, membership-privacy, mfa-factors, deny-aliased-email, deny-disposable-email, deny-free-email, deny-corporate-email, deny-realtime-guests, passkey, account-devices.
      * @return [Any]
      */
     @Throws(AppwriteException::class)
@@ -5565,7 +5442,6 @@ class Project(client: Client) : Service(client) {
                 responseMap["\$id"]?.toString() == "deny-realtime-guests" -> io.appwrite.models.PolicyDenyRealtimeGuests.from(map = responseMap)
                 responseMap["\$id"]?.toString() == "passkey" -> io.appwrite.models.PolicyPasskey.from(map = responseMap)
                 responseMap["\$id"]?.toString() == "account-devices" -> io.appwrite.models.PolicyAccountDevices.from(map = responseMap)
-                responseMap["\$id"]?.toString() == "ai-data" -> io.appwrite.models.PolicyAiData.from(map = responseMap)
                 else -> throw Exception("Unable to match response to any expected response model")
             }
         }

@@ -26,9 +26,6 @@ try {
         List.of(), // conditions (optional)
         1L, // difficulty (optional)
         900L, // ttl (optional)
-        "password", // password (optional)
-        1L, // attempts (optional)
-        60L, // attemptsInterval (optional)
         Map.of("a", "b"), // schedule (optional)
         new CoroutineCallback<>((result, error) -> {
             if (error != null) {

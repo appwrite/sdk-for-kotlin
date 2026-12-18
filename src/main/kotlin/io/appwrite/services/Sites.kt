@@ -71,7 +71,7 @@ class Sites(client: Client) : Service(client) {
      * @param fallbackFile Fallback file for single page application sites.
      * @param providerRepositoryId Repository ID of the repo linked to the site.
      * @param providerBranch Production branch for the repo linked to the site.
-     * @param providerSilentMode Is the VCS (Version Control System) connection in silent mode for the repo linked to the site? In silent mode, no comments or checks are posted to commits and pull requests.
+     * @param providerSilentMode Is the VCS (Version Control System) connection in silent mode for the repo linked to the site? In silent mode, comments will not be made on commits and pull requests.
      * @param providerRootDirectory Path to site code in the linked repo.
      * @param providerBranches List of branch name patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all branches.
      * @param providerPaths List of file path patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all file changes.
@@ -80,9 +80,6 @@ class Sites(client: Client) : Service(client) {
      * @param deploymentRetention Days to keep non-active deployments before deletion. Value 0 keeps all deployments unless the server applies a default retention.
      * @param scopes List of scopes allowed for API key auto-generated for every site build and SSR execution. Maximum of 200 scopes are allowed.
      * @param description Optional description for the site.
-     * @param providerComments Post a build summary on pull requests for the repo linked to the site. Commit statuses are still reported when disabled. Ignored in silent mode.
-     * @param providerDeployments Deploy every push that matches the branch and path rules for the repo linked to the site. When disabled, deploy manually.
-     * @param providerStatuses Report the build status on each commit for the repo linked to the site. Ignored in silent mode.
      * @return [io.appwrite.models.Site]
      */
     @JvmOverloads
@@ -113,9 +110,6 @@ class Sites(client: Client) : Service(client) {
         deploymentRetention: Long? = null,
         scopes: List<io.appwrite.enums.ProjectKeyScopes>? = null,
         description: String? = null,
-        providerComments: Boolean? = null,
-        providerDeployments: Boolean? = null,
-        providerStatuses: Boolean? = null,
     ): io.appwrite.models.Site {
         val apiPath = "/sites"
         val apiParams = mutableMapOf<String, Any?>(
@@ -144,9 +138,6 @@ class Sites(client: Client) : Service(client) {
             "deploymentRetention" to deploymentRetention,
             "scopes" to scopes,
             "description" to description,
-            "providerComments" to providerComments,
-            "providerDeployments" to providerDeployments,
-            "providerStatuses" to providerStatuses,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
@@ -170,19 +161,16 @@ class Sites(client: Client) : Service(client) {
      * Get a list of all frameworks that are currently available on the server instance.
      *
      * @param total When set to false, the total count returned will be 0 and will not be calculated.
-     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: key, name, buildRuntime, runtimes
      * @return [io.appwrite.models.FrameworkList]
      */
     @JvmOverloads
     @Throws(AppwriteException::class)
     suspend fun listFrameworks(
         total: Boolean? = null,
-        queries: List<String>? = null,
     ): io.appwrite.models.FrameworkList {
         val apiPath = "/sites/frameworks"
         val apiParams = mutableMapOf<String, Any?>(
             "total" to total,
-            "queries" to queries,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
@@ -289,7 +277,7 @@ class Sites(client: Client) : Service(client) {
      * @param installationId Appwrite Installation ID for VCS (Version Control System) deployment.
      * @param providerRepositoryId Repository ID of the repo linked to the site.
      * @param providerBranch Production branch for the repo linked to the site.
-     * @param providerSilentMode Is the VCS (Version Control System) connection in silent mode for the repo linked to the site? In silent mode, no comments or checks are posted to commits and pull requests.
+     * @param providerSilentMode Is the VCS (Version Control System) connection in silent mode for the repo linked to the site? In silent mode, comments will not be made on commits and pull requests.
      * @param providerRootDirectory Path to site code in the linked repo.
      * @param providerBranches List of branch name patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all branches.
      * @param providerPaths List of file path patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all file changes.
@@ -298,9 +286,6 @@ class Sites(client: Client) : Service(client) {
      * @param deploymentRetention Days to keep non-active deployments before deletion. Value 0 keeps all deployments unless the server applies a default retention.
      * @param scopes List of scopes allowed for API key auto-generated for every site build and SSR execution. Maximum of 200 scopes are allowed.
      * @param description Optional description for the site.
-     * @param providerComments Post a build summary on pull requests for the repo linked to the site. Commit statuses are still reported when disabled. Ignored in silent mode.
-     * @param providerDeployments Deploy every push that matches the branch and path rules for the repo linked to the site. When disabled, deploy manually.
-     * @param providerStatuses Report the build status on each commit for the repo linked to the site. Ignored in silent mode.
      * @return [io.appwrite.models.Site]
      */
     @JvmOverloads
@@ -331,9 +316,6 @@ class Sites(client: Client) : Service(client) {
         deploymentRetention: Long? = null,
         scopes: List<io.appwrite.enums.ProjectKeyScopes>? = null,
         description: String? = null,
-        providerComments: Boolean? = null,
-        providerDeployments: Boolean? = null,
-        providerStatuses: Boolean? = null,
     ): io.appwrite.models.Site {
         if (siteId.isEmpty()) {
             throw AppwriteException("Missing required parameter: \"siteId\"")
@@ -366,9 +348,6 @@ class Sites(client: Client) : Service(client) {
             "deploymentRetention" to deploymentRetention,
             "scopes" to scopes,
             "description" to description,
-            "providerComments" to providerComments,
-            "providerDeployments" to providerDeployments,
-            "providerStatuses" to providerStatuses,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
@@ -546,7 +525,7 @@ class Sites(client: Client) : Service(client) {
      * Create a new site code deployment. Use this endpoint to upload a new version of your site code. To activate your newly uploaded code, you'll need to update the site's deployment to use your new deployment ID.
      *
      * @param siteId Site ID.
-     * @param code Tar or gzip-compressed tar file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory.
+     * @param code Gzip file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory.
      * @param installCommand Install Commands.
      * @param buildCommand Build Commands.
      * @param outputDirectory Output Directory.

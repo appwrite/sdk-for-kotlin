@@ -44,12 +44,6 @@ data class BillingLimits(
     var imageTransformations: Long?,
 
     /**
-     * Code review credits limit
-     */
-    @SerializedName("reviewCredits")
-    var reviewCredits: Long?,
-
-    /**
      * Auth phone limit
      */
     @SerializedName("authPhone")
@@ -69,7 +63,6 @@ data class BillingLimits(
         "executions" to executions as Any?,
         "GBHours" to GBHours as Any?,
         "imageTransformations" to imageTransformations as Any?,
-        "reviewCredits" to reviewCredits as Any?,
         "authPhone" to authPhone as Any?,
         "budgetLimit" to budgetLimit as Any?,
     )
@@ -85,7 +78,6 @@ data class BillingLimits(
             executions = (map["executions"] as? Number)?.toLong(),
             GBHours = (map["GBHours"] as? Number)?.toLong(),
             imageTransformations = (map["imageTransformations"] as? Number)?.toLong(),
-            reviewCredits = (map["reviewCredits"] as? Number)?.toLong(),
             authPhone = (map["authPhone"] as? Number)?.toLong(),
             budgetLimit = (map["budgetLimit"] as? Number)?.toLong(),
         )

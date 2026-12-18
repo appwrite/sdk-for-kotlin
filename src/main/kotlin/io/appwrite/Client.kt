@@ -1,26 +1,17 @@
 package io.appwrite
 
-import com.google.gson.Strictness
-import com.google.gson.stream.JsonReader
-import com.google.gson.stream.JsonToken
 import io.appwrite.exceptions.AppwriteException
 import io.appwrite.extensions.fromJson
-import io.appwrite.extensions.gson
 import io.appwrite.extensions.toJsonRequestBody
 import io.appwrite.extensions.toJsonWithNulls
 import io.appwrite.models.InputFile
-import io.appwrite.models.StreamEvent
 import io.appwrite.models.UploadProgress
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.*
 import okhttp3.Headers.Companion.toHeaders
@@ -34,12 +25,10 @@ import java.io.BufferedReader
 import java.io.File
 import java.io.IOException
 import java.io.RandomAccessFile
-import java.io.StringReader
 import java.lang.IllegalArgumentException
 import java.net.URLEncoder
 import java.security.SecureRandom
 import java.security.cert.X509Certificate
-import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
@@ -65,13 +54,12 @@ class Client @JvmOverloads constructor(
          * and -_.!~*'() is escaped, as encodeURIComponent does, so a value
          * fills exactly the segment it replaces.
          */
-        internal fun encodePath(value: Any): String {
-            val segment = value.toString()
-            if (segment == "." || segment == "..") {
+        internal fun encodePath(value: String): String {
+            if (value == "." || value == "..") {
                 throw AppwriteException("Path parameter cannot be \".\" or \"..\"")
             }
             return URLEncoder
-                .encode(segment, "UTF-8")
+                .encode(value, "UTF-8")
                 .replace("+", "%20")
                 .replace("%21", "!")
                 .replace("%27", "'")
@@ -97,12 +85,12 @@ class Client @JvmOverloads constructor(
     init {
         headers = mutableMapOf(
             "content-type" to "application/json",
-            "user-agent" to "AppwriteKotlinSDK/26.0.0 ${System.getProperty("http.agent")}",
+            "user-agent" to "AppwriteKotlinSDK/25.1.0 ${System.getProperty("http.agent")}",
             "x-sdk-name" to "Kotlin",
             "x-sdk-platform" to "server",
             "x-sdk-language" to "kotlin",
-            "x-sdk-version" to "26.0.0",
-            "x-appwrite-response-format" to "2.8.1",
+            "x-sdk-version" to "25.1.0",
+            "x-appwrite-response-format" to "2.7.2",
         )
 
         config = mutableMapOf()
@@ -239,21 +227,6 @@ class Client @JvmOverloads constructor(
     fun setForwardedUserAgent(value: String): Client {
         config["forwardedUserAgent"] = value
         addHeader("x-forwarded-user-agent", value)
-        return this
-    }
-
-    /**
-     * Set ForwardedIP
-     *
-     * The IP address of the client that made the request
-     *
-     * @param {string} forwardedip
-     *
-     * @return this
-     */
-    fun setForwardedIP(value: String): Client {
-        config["forwardedIP"] = value
-        addHeader("x-forwarded-ip", value)
         return this
     }
 
@@ -567,139 +540,6 @@ class Client @JvmOverloads constructor(
         val request = prepareRequest(method, path, headers, params)
         val response = awaitRedirect(request)
         return response.header("Location") ?: ""
-    }
-
-    /**
-     * Call an endpoint that answers with server-sent events. The request is
-     * sent when the flow is collected, and each event is emitted as it
-     * arrives. Leaving the collection closes the connection.
-     *
-     * The flow fails with [AppwriteException] when the request is refused,
-     * or the stream sends an `error` event.
-     *
-     * @param method
-     * @param path
-     * @param headers
-     * @param params
-     *
-     * @return [Flow]
-     */
-    fun stream(
-        method: String,
-        path: String,
-        headers: Map<String, String> = mapOf(),
-        params: Map<String, Any?> = mapOf(),
-    ): Flow<StreamEvent> = callbackFlow {
-        val request = prepareRequest(method, path, headers, params)
-
-        // A stream is quiet between events, so no timeout may end it while it is read.
-        val call = http.newBuilder()
-            .readTimeout(0, TimeUnit.MILLISECONDS)
-            .callTimeout(0, TimeUnit.MILLISECONDS)
-            .build()
-            .newCall(request)
-
-        launch(Dispatchers.IO) {
-            try {
-                call.execute().use { response ->
-                    if (response.code in 300..399) {
-                        val body = response.body.string()
-                        val location = response.header("location").orEmpty()
-
-                        throw AppwriteException("Redirect to $location not followed", response.code, "", body)
-                    }
-
-                    if (!response.isSuccessful) {
-                        val body = response.body.string()
-
-                        throw if (response.headers["content-type"]?.contains("application/json") == true) {
-                            val map = body.fromJson<Map<String, Any>>()
-
-                            AppwriteException(
-                                map["message"] as? String ?: "",
-                                (map["code"] as Number).toInt(),
-                                map["type"] as? String ?: "",
-                                body
-                            )
-                        } else {
-                            AppwriteException(body, response.code, "", body)
-                        }
-                    }
-
-                    val source = response.body.source()
-                    var name = ""
-                    val data = mutableListOf<String>()
-
-                    while (true) {
-                        // Lines are cut from the bytes, so a character split between two reads stays whole.
-                        val line = source.readUtf8Line() ?: break
-
-                        if (line.isEmpty()) {
-                            // A blank line ends the event; one without data is skipped.
-                            if (data.isNotEmpty()) {
-                                val text = data.joinToString("\n")
-                                if (name == "error") {
-                                    throw streamError(text)
-                                }
-                                send(StreamEvent(name.ifEmpty { "message" }, streamData(text)))
-                            }
-                            name = ""
-                            data.clear()
-                            continue
-                        }
-
-                        // A line that starts with a colon is a comment, sent to keep the connection open.
-                        if (line.startsWith(":")) {
-                            continue
-                        }
-
-                        val colon = line.indexOf(':')
-                        val field = if (colon == -1) line else line.substring(0, colon)
-                        val value = if (colon == -1) "" else line.substring(colon + 1).removePrefix(" ")
-
-                        when (field) {
-                            "event" -> name = value
-                            "data" -> data.add(value)
-                        }
-                    }
-                }
-                close()
-            } catch (e: Throwable) {
-                close(e)
-            }
-        }
-
-        // Runs once the collection is left or cancelled. Cancelling the call closes the connection.
-        awaitClose { call.cancel() }
-    }
-
-    /**
-     * Decode the data of an event. Only a JSON object is returned as it is:
-     * any other JSON value is kept under the `data` key, and so is the text
-     * of data that is not JSON, or is a JSON `null`.
-     */
-    private fun streamData(text: String): Map<String, Any> {
-        val value = try {
-            val reader = JsonReader(StringReader(text))
-            reader.strictness = Strictness.STRICT
-            gson.fromJson<Any?>(reader, Any::class.java).takeIf { reader.peek() == JsonToken.END_DOCUMENT }
-        } catch (e: Exception) {
-            null
-        }
-
-        @Suppress("UNCHECKED_CAST")
-        return value as? Map<String, Any> ?: mapOf("data" to (value ?: text))
-    }
-
-    private fun streamError(text: String): AppwriteException {
-        val data = streamData(text)
-
-        return AppwriteException(
-            data["message"] as? String ?: text,
-            (data["code"] as? Number)?.toInt() ?: 0,
-            data["type"] as? String ?: "",
-            text
-        )
     }
 
     /**

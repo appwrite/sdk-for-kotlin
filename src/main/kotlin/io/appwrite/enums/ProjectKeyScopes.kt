@@ -271,26 +271,6 @@ enum class ProjectKeyScopes(val value: String) {
     OAUTH2_WRITE("oauth2.write"),
     @SerializedName("oauth2.introspect")
     OAUTH2_INTROSPECT("oauth2.introspect"),
-    @SerializedName("ai.generations.read")
-    AI_GENERATIONS_READ("ai.generations.read"),
-    @SerializedName("ai.generations.write")
-    AI_GENERATIONS_WRITE("ai.generations.write"),
-    @SerializedName("ai.guardrails.read")
-    AI_GUARDRAILS_READ("ai.guardrails.read"),
-    @SerializedName("ai.guardrails.write")
-    AI_GUARDRAILS_WRITE("ai.guardrails.write"),
-    @SerializedName("ai.providers.read")
-    AI_PROVIDERS_READ("ai.providers.read"),
-    @SerializedName("ai.providers.write")
-    AI_PROVIDERS_WRITE("ai.providers.write"),
-    @SerializedName("gateway.providers.read")
-    GATEWAY_PROVIDERS_READ("gateway.providers.read"),
-    @SerializedName("gateway.providers.write")
-    GATEWAY_PROVIDERS_WRITE("gateway.providers.write"),
-    @SerializedName("sandboxes.read")
-    SANDBOXES_READ("sandboxes.read"),
-    @SerializedName("sandboxes.write")
-    SANDBOXES_WRITE("sandboxes.write"),
     @SerializedName("analytics.read")
     ANALYTICS_READ("analytics.read"),
     @SerializedName("analytics.write")

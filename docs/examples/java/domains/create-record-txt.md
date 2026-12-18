@@ -15,8 +15,8 @@ try {
     domains.createRecordTXT(
         "<DOMAIN_ID>", // domainId
         "", // name
+        1L, // ttl
         "<VALUE>", // value (optional)
-        1L, // ttl (optional)
         "<COMMENT>", // comment (optional)
         new CoroutineCallback<>((result, error) -> {
             if (error != null) {

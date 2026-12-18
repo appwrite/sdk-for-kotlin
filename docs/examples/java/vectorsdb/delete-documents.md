@@ -2,7 +2,6 @@
 import io.appwrite.Client;
 import io.appwrite.coroutines.CoroutineCallback;
 import io.appwrite.exceptions.AppwriteException;
-import io.appwrite.Query;
 import io.appwrite.services.VectorsDB;
 import java.util.List;
 
@@ -17,9 +16,7 @@ try {
     vectorsDB.deleteDocuments(
         "<DATABASE_ID>", // databaseId
         "<COLLECTION_ID>", // collectionId
-        List.of(
-            Query.equal("$id", "<DOCUMENT_ID>")
-        ), // queries (optional)
+        List.of("{\"method\":\"equal\", \"attribute\":\"$id\", \"values\":[\"<DOCUMENT_ID>\"]}"), // queries (optional)
         "<TRANSACTION_ID>", // transactionId (optional)
         new CoroutineCallback<>((result, error) -> {
             if (error != null) {

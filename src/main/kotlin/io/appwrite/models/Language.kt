@@ -14,7 +14,7 @@ data class Language(
     val name: String,
 
     /**
-     * Language two-character ISO 639-1 code, or three-character ISO 639-2 code for languages without one, such as `sgn` for sign languages.
+     * Language two-character ISO 639-1 codes.
      */
     @SerializedName("code")
     val code: String,

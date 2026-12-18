@@ -158,12 +158,6 @@ data class App(
     val installationRedirectUrl: String,
 
     /**
-     * Number of teams that have installed this application plus users that have authorized it.
-     */
-    @SerializedName("installs")
-    val installs: Long,
-
-    /**
      * List of application secrets.
      */
     @SerializedName("secrets")
@@ -196,7 +190,6 @@ data class App(
         "userId" to userId as Any,
         "installationScopes" to installationScopes as Any,
         "installationRedirectUrl" to installationRedirectUrl as Any,
-        "installs" to installs as Any,
         "secrets" to secrets.map { it.toMap() } as Any,
     )
 
@@ -230,7 +223,6 @@ data class App(
             userId = (if (map.containsKey("userId")) map["userId"] else "") as String,
             installationScopes = (if (map.containsKey("installationScopes")) map["installationScopes"] else listOf<Any?>()) as List<String>,
             installationRedirectUrl = (if (map.containsKey("installationRedirectUrl")) map["installationRedirectUrl"] else "") as String,
-            installs = ((if (map.containsKey("installs")) map["installs"] else 0) as Number).toLong(),
             secrets = ((if (map.containsKey("secrets")) map["secrets"] else listOf<Any?>()) as List<Map<String, Any>>).map { AppSecret.from(map = it) },
         )
     }

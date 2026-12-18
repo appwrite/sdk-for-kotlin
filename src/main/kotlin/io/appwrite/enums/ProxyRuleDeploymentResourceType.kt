@@ -8,9 +8,7 @@ enum class ProxyRuleDeploymentResourceType(val value: String) {
     @SerializedName("site")
     SITE("site"),
     @SerializedName("dedicatedDatabase")
-    DEDICATEDDATABASE("dedicatedDatabase"),
-    @SerializedName("sandbox")
-    SANDBOX("sandbox");
+    DEDICATEDDATABASE("dedicatedDatabase");
 
     override fun toString() = value
 }

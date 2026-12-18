@@ -151,18 +151,6 @@ data class Account<T>(
     @SerializedName("impersonatorUserId")
     var impersonatorUserId: String?,
 
-    /**
-     * Default Payment method
-     */
-    @SerializedName("paymentMethod")
-    var paymentMethod: String?,
-
-    /**
-     * Payment methods
-     */
-    @SerializedName("paymentMethods")
-    var paymentMethods: List<PaymentMethod>?,
-
 ) {
     fun toMap(): Map<String, Any?> = mapOf(
         "\$id" to id as Any,
@@ -189,8 +177,6 @@ data class Account<T>(
         "accessedAt" to accessedAt as Any,
         "impersonator" to impersonator as Any?,
         "impersonatorUserId" to impersonatorUserId as Any?,
-        "paymentMethod" to paymentMethod as Any?,
-        "paymentMethods" to paymentMethods?.map { it.toMap() } as Any?,
     )
 
     companion object {
@@ -219,8 +205,6 @@ data class Account<T>(
             accessedAt: String,
             impersonator: Boolean?,
             impersonatorUserId: String?,
-            paymentMethod: String?,
-            paymentMethods: List<PaymentMethod>?,
         ) = Account<Map<String, Any>>(
             id,
             createdAt,
@@ -246,8 +230,6 @@ data class Account<T>(
             accessedAt,
             impersonator,
             impersonatorUserId,
-            paymentMethod,
-            paymentMethods,
         )
 
         @Suppress("UNCHECKED_CAST")
@@ -279,8 +261,6 @@ data class Account<T>(
             accessedAt = (if (map.containsKey("accessedAt")) map["accessedAt"] else "") as String,
             impersonator = map["impersonator"] as? Boolean,
             impersonatorUserId = map["impersonatorUserId"] as? String,
-            paymentMethod = map["paymentMethod"] as? String,
-            paymentMethods = (map["paymentMethods"] as? List<Map<String, Any>>)?.map { PaymentMethod.from(map = it) },
         )
     }
 }

@@ -111,12 +111,6 @@ data class Deployment(
     val buildDuration: Long,
 
     /**
-     * Date the build was submitted in ISO 8601 format. Build time counts from here. Null while the deployment waits to be built.
-     */
-    @SerializedName("buildStartedAt")
-    var buildStartedAt: String?,
-
-    /**
      * The name of the vcs provider repository
      */
     @SerializedName("providerRepositoryName")
@@ -195,7 +189,6 @@ data class Deployment(
         "status" to status.value as Any,
         "buildLogs" to buildLogs as Any,
         "buildDuration" to buildDuration as Any,
-        "buildStartedAt" to buildStartedAt as Any?,
         "providerRepositoryName" to providerRepositoryName as Any,
         "providerRepositoryOwner" to providerRepositoryOwner as Any,
         "providerRepositoryUrl" to providerRepositoryUrl as Any,
@@ -230,7 +223,6 @@ data class Deployment(
             status = DeploymentStatus.values().find { it.value == map["status"] as String }!!,
             buildLogs = (if (map.containsKey("buildLogs")) map["buildLogs"] else "") as String,
             buildDuration = ((if (map.containsKey("buildDuration")) map["buildDuration"] else 0) as Number).toLong(),
-            buildStartedAt = map["buildStartedAt"] as? String,
             providerRepositoryName = (if (map.containsKey("providerRepositoryName")) map["providerRepositoryName"] else "") as String,
             providerRepositoryOwner = (if (map.containsKey("providerRepositoryOwner")) map["providerRepositoryOwner"] else "") as String,
             providerRepositoryUrl = (if (map.containsKey("providerRepositoryUrl")) map["providerRepositoryUrl"] else "") as String,

@@ -104,21 +104,12 @@ class Videos(client: Client) : Service(client) {
      * Get a list of video encode codecs enabled on this instance. Each codec includes the output formats it may be packaged into.
      *
      *
-     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, outputs
-     * @param total When set to false, the total count returned will be 0 and will not be calculated.
      * @return [io.appwrite.models.VideoCodecList]
      */
-    @JvmOverloads
     @Throws(AppwriteException::class)
-    suspend fun listCodecs(
-        queries: List<String>? = null,
-        total: Boolean? = null,
-    ): io.appwrite.models.VideoCodecList {
+    suspend fun listCodecs(): io.appwrite.models.VideoCodecList {
         val apiPath = "/videos/codecs"
-        val apiParams = mutableMapOf<String, Any?>(
-            "queries" to queries,
-            "total" to total,
-        )
+        val apiParams = mutableMapOf<String, Any?>()
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
             "accept" to "application/json",

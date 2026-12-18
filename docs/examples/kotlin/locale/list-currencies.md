@@ -11,7 +11,6 @@ val client = Client()
 val locale = Locale(client)
 
 val response = locale.listCurrencies(
-    total = false, // optional
-    queries = listOf() // optional
+    total = false // optional
 )
 ```
