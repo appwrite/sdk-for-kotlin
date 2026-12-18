@@ -69,6 +69,12 @@ enum class BuildRuntime(val value: String) {
     PYTHON_ML_3_12("python-ml-3.12"),
     @SerializedName("python-ml-3.13")
     PYTHON_ML_3_13("python-ml-3.13"),
+    @SerializedName("deno-1.21")
+    DENO_1_21("deno-1.21"),
+    @SerializedName("deno-1.24")
+    DENO_1_24("deno-1.24"),
+    @SerializedName("deno-1.35")
+    DENO_1_35("deno-1.35"),
     @SerializedName("deno-1.40")
     DENO_1_40("deno-1.40"),
     @SerializedName("deno-1.46")
@@ -119,6 +125,8 @@ enum class BuildRuntime(val value: String) {
     DOTNET_8_0("dotnet-8.0"),
     @SerializedName("dotnet-10")
     DOTNET_10("dotnet-10"),
+    @SerializedName("dotnet-11")
+    DOTNET_11("dotnet-11"),
     @SerializedName("java-8.0")
     JAVA_8_0("java-8.0"),
     @SerializedName("java-11.0")
@@ -133,6 +141,8 @@ enum class BuildRuntime(val value: String) {
     JAVA_22("java-22"),
     @SerializedName("java-25")
     JAVA_25("java-25"),
+    @SerializedName("java-27")
+    JAVA_27("java-27"),
     @SerializedName("swift-5.5")
     SWIFT_5_5("swift-5.5"),
     @SerializedName("swift-5.8")
@@ -153,6 +163,8 @@ enum class BuildRuntime(val value: String) {
     KOTLIN_2_0("kotlin-2.0"),
     @SerializedName("kotlin-2.3")
     KOTLIN_2_3("kotlin-2.3"),
+    @SerializedName("kotlin-2.5")
+    KOTLIN_2_5("kotlin-2.5"),
     @SerializedName("cpp-17")
     CPP_17("cpp-17"),
     @SerializedName("cpp-20")

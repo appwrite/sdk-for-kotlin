@@ -16,10 +16,10 @@ try {
         "<DOMAIN_ID>", // domainId
         "", // name
         "<VALUE>", // value
-        1L, // ttl
-        0L, // priority
-        0L, // weight
-        0L, // port
+        1L, // ttl (optional)
+        0L, // priority (optional)
+        0L, // weight (optional)
+        0L, // port (optional)
         "<COMMENT>", // comment (optional)
         new CoroutineCallback<>((result, error) -> {
             if (error != null) {

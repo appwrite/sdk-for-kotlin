@@ -53,6 +53,8 @@ class Domains(client: Client) : Service(client) {
     /**
      * Create a new domain. Before creating a domain, you need to ensure that your DNS provider is properly configured. After creating the domain, you can use the verification endpoint to check if the domain is ready to be used.
      *
+     * If another organization already holds the domain, prove that you control its DNS by adding the TXT record at `_appwrite.<domain>` the `domain_claim_required` error names, then create the domain again: it moves to your organization, and the other organization's domain and its DNS records are deleted. Its value names your organization and the generation of it the claim is for, so a record left behind by a deleted organization claims nothing; remove the record once the domain has moved. A domain registered through Appwrite by another organization cannot be claimed this way.
+     *
      * @param teamId Team unique ID.
      * @param domain Domain name (e.g. "example.com").
      * @return [io.appwrite.models.Domain]
@@ -730,6 +732,79 @@ class Domains(client: Client) : Service(client) {
     }
 
     /**
+     * Get whether the registrant's contact details are hidden in the public WHOIS record of a domain registered with Appwrite.
+     *
+     * @param domainId Domain unique ID.
+     * @return [io.appwrite.models.DomainPrivacy]
+     */
+    @Throws(AppwriteException::class)
+    suspend fun getPrivacy(
+        domainId: String,
+    ): io.appwrite.models.DomainPrivacy {
+        if (domainId.isEmpty()) {
+            throw AppwriteException("Missing required parameter: \"domainId\"")
+        }
+        val apiPath = ("/domains/{domainId}/privacy"
+            .replace("{domainId}", Client.encodePath(domainId))
+        )
+        val apiParams = mutableMapOf<String, Any?>()
+        val apiHeaders = mutableMapOf<String, String>(
+            "X-Appwrite-Project" to client.config["project"].orEmpty(),
+            "accept" to "application/json",
+        )
+        val converter: (Any) -> io.appwrite.models.DomainPrivacy = {
+            io.appwrite.models.DomainPrivacy.from(map = it as Map<String, Any>)
+        }
+        return client.call(
+            "GET",
+            apiPath,
+            apiHeaders,
+            apiParams,
+            responseType = io.appwrite.models.DomainPrivacy::class.java,
+            converter,
+        )
+    }
+
+    /**
+     * Hide or show the registrant's contact details in the public WHOIS record of a domain registered with Appwrite. New domains have privacy enabled wherever their extension supports it.
+     *
+     * @param domainId Domain unique ID.
+     * @param enabled Whether to hide the registrant's contact details in WHOIS.
+     * @return [io.appwrite.models.DomainPrivacy]
+     */
+    @Throws(AppwriteException::class)
+    suspend fun updatePrivacy(
+        domainId: String,
+        enabled: Boolean,
+    ): io.appwrite.models.DomainPrivacy {
+        if (domainId.isEmpty()) {
+            throw AppwriteException("Missing required parameter: \"domainId\"")
+        }
+        val apiPath = ("/domains/{domainId}/privacy"
+            .replace("{domainId}", Client.encodePath(domainId))
+        )
+        val apiParams = mutableMapOf<String, Any?>(
+            "enabled" to enabled,
+        )
+        val apiHeaders = mutableMapOf<String, String>(
+            "X-Appwrite-Project" to client.config["project"].orEmpty(),
+            "content-type" to "application/json",
+            "accept" to "application/json",
+        )
+        val converter: (Any) -> io.appwrite.models.DomainPrivacy = {
+            io.appwrite.models.DomainPrivacy.from(map = it as Map<String, Any>)
+        }
+        return client.call(
+            "PATCH",
+            apiPath,
+            apiHeaders,
+            apiParams,
+            responseType = io.appwrite.models.DomainPrivacy::class.java,
+            converter,
+        )
+    }
+
+    /**
      * List DNS records for a given domain. You can use this endpoint to list all the DNS records
      * associated with your domain.
      *
@@ -789,7 +864,7 @@ class Domains(client: Client) : Service(client) {
         domainId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -842,7 +917,7 @@ class Domains(client: Client) : Service(client) {
         recordId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -896,7 +971,7 @@ class Domains(client: Client) : Service(client) {
         domainId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -949,7 +1024,7 @@ class Domains(client: Client) : Service(client) {
         recordId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1004,7 +1079,7 @@ class Domains(client: Client) : Service(client) {
         domainId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1059,7 +1134,7 @@ class Domains(client: Client) : Service(client) {
         recordId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1113,7 +1188,7 @@ class Domains(client: Client) : Service(client) {
         domainId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1166,7 +1241,7 @@ class Domains(client: Client) : Service(client) {
         recordId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1223,7 +1298,7 @@ class Domains(client: Client) : Service(client) {
         domainId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1274,7 +1349,7 @@ class Domains(client: Client) : Service(client) {
         recordId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1328,7 +1403,7 @@ class Domains(client: Client) : Service(client) {
         domainId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1381,7 +1456,7 @@ class Domains(client: Client) : Service(client) {
         recordId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1438,8 +1513,8 @@ class Domains(client: Client) : Service(client) {
         domainId: String,
         name: String,
         value: String,
-        ttl: Long,
-        priority: Long,
+        ttl: Long? = null,
+        priority: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1492,8 +1567,8 @@ class Domains(client: Client) : Service(client) {
         recordId: String,
         name: String,
         value: String,
-        ttl: Long,
-        priority: Long,
+        ttl: Long? = null,
+        priority: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1548,7 +1623,7 @@ class Domains(client: Client) : Service(client) {
         domainId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1602,7 +1677,7 @@ class Domains(client: Client) : Service(client) {
         recordId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1660,10 +1735,10 @@ class Domains(client: Client) : Service(client) {
         domainId: String,
         name: String,
         value: String,
-        ttl: Long,
-        priority: Long,
-        weight: Long,
-        port: Long,
+        ttl: Long? = null,
+        priority: Long? = null,
+        weight: Long? = null,
+        port: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1700,20 +1775,7 @@ class Domains(client: Client) : Service(client) {
     }
 
     /**
-     * Update an existing SRV record for the given domain.
-     *
-     * Required parameters:
-     * - domainId: Domain unique ID
-     * - recordId: DNS record unique ID
-     * - name: Record name (service name)
-     * - value: Target hostname for this SRV record
-     * - ttl: Time to live, in seconds
-     * - priority: Record priority
-     * - weight: Record weight
-     * - port: Port number for the service
-     *
-     * Optional parameters:
-     * - comment: A comment for this record
+     * Update an existing SRV record for the given domain. Provide the service name and target hostname. If omitted, TTL defaults to 3600 seconds. Priority, weight and port each default to 0.
      *
      * @param domainId Domain unique ID.
      * @param recordId DNS record unique ID.
@@ -1733,10 +1795,10 @@ class Domains(client: Client) : Service(client) {
         recordId: String,
         name: String,
         value: String,
-        ttl: Long,
-        priority: Long,
-        weight: Long,
-        port: Long,
+        ttl: Long? = null,
+        priority: Long? = null,
+        weight: Long? = null,
+        port: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1783,8 +1845,8 @@ class Domains(client: Client) : Service(client) {
      *
      * @param domainId Domain unique ID.
      * @param name Record name relative to the domain, such as `www`, or `@` for the domain itself. A full name ending in the domain is also accepted and stored relative to it.
-     * @param ttl Time to live, in seconds. Must be between 1 and 2147483647.
      * @param value TXT record value.
+     * @param ttl Time to live, in seconds. Must be between 1 and 2147483647.
      * @param comment A comment for this record.
      * @return [io.appwrite.models.DnsRecord]
      */
@@ -1793,8 +1855,8 @@ class Domains(client: Client) : Service(client) {
     suspend fun createRecordTXT(
         domainId: String,
         name: String,
-        ttl: Long,
         value: String? = null,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1848,7 +1910,7 @@ class Domains(client: Client) : Service(client) {
         recordId: String,
         name: String,
         value: String,
-        ttl: Long,
+        ttl: Long? = null,
         comment: String? = null,
     ): io.appwrite.models.DnsRecord {
         if (domainId.isEmpty()) {
@@ -1960,6 +2022,39 @@ class Domains(client: Client) : Service(client) {
         )
         return client.call(
             "DELETE",
+            apiPath,
+            apiHeaders,
+            apiParams,
+            responseType = Any::class.java,
+        )
+    }
+
+    /**
+     * Send the registrant verification email of a domain again. The registrant has to open the link in it
+     * by the domain's `registrantVerificationDeadline`, or the domain can be suspended. An email can be
+     * sent once every 15 minutes.
+     *
+     * @param domainId Domain unique ID.
+     * @return [Any]
+     */
+    @Throws(AppwriteException::class)
+    suspend fun createRegistrantVerification(
+        domainId: String,
+    ): Any {
+        if (domainId.isEmpty()) {
+            throw AppwriteException("Missing required parameter: \"domainId\"")
+        }
+        val apiPath = ("/domains/{domainId}/registrant/verification"
+            .replace("{domainId}", Client.encodePath(domainId))
+        )
+        val apiParams = mutableMapOf<String, Any?>()
+        val apiHeaders = mutableMapOf<String, String>(
+            "X-Appwrite-Project" to client.config["project"].orEmpty(),
+            "content-type" to "application/json",
+            "accept" to "application/json",
+        )
+        return client.call(
+            "POST",
             apiPath,
             apiHeaders,
             apiParams,

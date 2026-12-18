@@ -68,6 +68,12 @@ data class Organization<T>(
     val budgetCritical: List<Long>,
 
     /**
+     * Whether code reviews keep running past the included review credits and bill the extra. When false, reviews stop at the allowance and no extra credits are billed.
+     */
+    @SerializedName("reviewCreditsOverage")
+    val reviewCreditsOverage: Boolean,
+
+    /**
      * Organization's billing plan ID.
      */
     @SerializedName("billingPlan")
@@ -224,6 +230,12 @@ data class Organization<T>(
     val markedForDeletion: Boolean,
 
     /**
+     * Whether members on the organization's verified domains must reach it through single sign-on. Owners are exempt and can always sign in with any method.
+     */
+    @SerializedName("ssoRequired")
+    val ssoRequired: Boolean,
+
+    /**
      * Product with which the organization is associated (appwrite or imagine)
      */
     @SerializedName("platform")
@@ -247,6 +259,7 @@ data class Organization<T>(
         "budgetAlerts" to budgetAlerts as Any,
         "budgetNotify" to budgetNotify as Any,
         "budgetCritical" to budgetCritical as Any,
+        "reviewCreditsOverage" to reviewCreditsOverage as Any,
         "billingPlan" to billingPlan as Any,
         "billingPlanId" to billingPlanId as Any,
         "billingPlanDetails" to billingPlanDetails.toMap() as Any,
@@ -273,6 +286,7 @@ data class Organization<T>(
         "billingPlanDowngrade" to billingPlanDowngrade as Any?,
         "billingTaxId" to billingTaxId as Any?,
         "markedForDeletion" to markedForDeletion as Any,
+        "ssoRequired" to ssoRequired as Any,
         "platform" to platform as Any,
         "projects" to projects as Any,
     )
@@ -289,6 +303,7 @@ data class Organization<T>(
             budgetAlerts: List<Long>,
             budgetNotify: List<String>,
             budgetCritical: List<Long>,
+            reviewCreditsOverage: Boolean,
             billingPlan: String,
             billingPlanId: String,
             billingPlanDetails: BillingPlan,
@@ -315,6 +330,7 @@ data class Organization<T>(
             billingPlanDowngrade: String?,
             billingTaxId: String?,
             markedForDeletion: Boolean,
+            ssoRequired: Boolean,
             platform: String,
             projects: List<String>,
         ) = Organization<Map<String, Any>>(
@@ -328,6 +344,7 @@ data class Organization<T>(
             budgetAlerts,
             budgetNotify,
             budgetCritical,
+            reviewCreditsOverage,
             billingPlan,
             billingPlanId,
             billingPlanDetails,
@@ -354,6 +371,7 @@ data class Organization<T>(
             billingPlanDowngrade,
             billingTaxId,
             markedForDeletion,
+            ssoRequired,
             platform,
             projects,
         )
@@ -373,6 +391,7 @@ data class Organization<T>(
             budgetAlerts = (if (map.containsKey("budgetAlerts")) map["budgetAlerts"] else listOf<Any?>(75)) as List<Long>,
             budgetNotify = (if (map.containsKey("budgetNotify")) map["budgetNotify"] else listOf<Any?>("owner", "billing")) as List<String>,
             budgetCritical = (if (map.containsKey("budgetCritical")) map["budgetCritical"] else listOf<Any?>()) as List<Long>,
+            reviewCreditsOverage = (if (map.containsKey("reviewCreditsOverage")) map["reviewCreditsOverage"] else true) as Boolean,
             billingPlan = (if (map.containsKey("billingPlan")) map["billingPlan"] else "tier-0") as String,
             billingPlanId = (if (map.containsKey("billingPlanId")) map["billingPlanId"] else "tier-0") as String,
             billingPlanDetails = BillingPlan.from(map = map["billingPlanDetails"] as Map<String, Any>),
@@ -399,6 +418,7 @@ data class Organization<T>(
             billingPlanDowngrade = map["billingPlanDowngrade"] as? String,
             billingTaxId = map["billingTaxId"] as? String,
             markedForDeletion = (if (map.containsKey("markedForDeletion")) map["markedForDeletion"] else false) as Boolean,
+            ssoRequired = (if (map.containsKey("ssoRequired")) map["ssoRequired"] else false) as Boolean,
             platform = (if (map.containsKey("platform")) map["platform"] else "appwrite") as String,
             projects = (if (map.containsKey("projects")) map["projects"] else listOf<Any?>()) as List<String>,
         )

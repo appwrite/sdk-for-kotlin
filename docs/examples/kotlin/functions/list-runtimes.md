@@ -11,6 +11,7 @@ val client = Client()
 val functions = Functions(client)
 
 val response = functions.listRuntimes(
-    total = false // optional
+    total = false, // optional
+    queries = listOf() // optional
 )
 ```

@@ -50,6 +50,18 @@ data class AnalyticsMetric(
     var users: Long?,
 
     /**
+     * Time of the earliest event with this row's value in the requested range, in ISO 8601. Set on breakdown rows read from events; null otherwise, including the entry and exit page breakdowns. With `dimensions[]=props` and `propKey=appVersion`, this is when each app version was first seen.
+     */
+    @SerializedName("firstSeen")
+    var firstSeen: String?,
+
+    /**
+     * Time of the latest event with this row's value in the requested range, in ISO 8601. Null wherever `firstSeen` is.
+     */
+    @SerializedName("lastSeen")
+    var lastSeen: String?,
+
+    /**
      * Total sessions with activity in the requested range. Only the flat aggregate computes it; null on breakdown and time-series rows.
      */
     @SerializedName("visits")
@@ -85,6 +97,30 @@ data class AnalyticsMetric(
     @SerializedName("engagementTime")
     var engagementTime: Double?,
 
+    /**
+     * Goal ID on a `goal` breakdown row, whose `value` is the goal name; null otherwise.
+     */
+    @SerializedName("goalId")
+    var goalId: String?,
+
+    /**
+     * Unique visitors who completed the goal passed as `goalId`. Null when no goal was passed.
+     */
+    @SerializedName("conversions")
+    var conversions: Long?,
+
+    /**
+     * Times the goal passed as `goalId` was completed. Null when no goal was passed.
+     */
+    @SerializedName("conversionEvents")
+    var conversionEvents: Long?,
+
+    /**
+     * Converting visitors as a percentage of the row's visitors. Null when no goal was passed.
+     */
+    @SerializedName("conversionRate")
+    var conversionRate: Double?,
+
 ) {
     fun toMap(): Map<String, Any?> = mapOf(
         "value" to value as Any?,
@@ -94,12 +130,18 @@ data class AnalyticsMetric(
         "pageviews" to pageviews as Any?,
         "events" to events as Any,
         "users" to users as Any?,
+        "firstSeen" to firstSeen as Any?,
+        "lastSeen" to lastSeen as Any?,
         "visits" to visits as Any?,
         "bounceRate" to bounceRate as Any?,
         "visitDuration" to visitDuration as Any?,
         "viewsPerVisit" to viewsPerVisit as Any?,
         "scrollDepth" to scrollDepth as Any?,
         "engagementTime" to engagementTime as Any?,
+        "goalId" to goalId as Any?,
+        "conversions" to conversions as Any?,
+        "conversionEvents" to conversionEvents as Any?,
+        "conversionRate" to conversionRate as Any?,
     )
 
     companion object {
@@ -114,12 +156,18 @@ data class AnalyticsMetric(
             pageviews = (map["pageviews"] as? Number)?.toLong(),
             events = ((if (map.containsKey("events")) map["events"] else 0) as Number).toLong(),
             users = (map["users"] as? Number)?.toLong(),
+            firstSeen = map["firstSeen"] as? String,
+            lastSeen = map["lastSeen"] as? String,
             visits = (map["visits"] as? Number)?.toLong(),
             bounceRate = (map["bounceRate"] as? Number)?.toDouble(),
             visitDuration = (map["visitDuration"] as? Number)?.toDouble(),
             viewsPerVisit = (map["viewsPerVisit"] as? Number)?.toDouble(),
             scrollDepth = (map["scrollDepth"] as? Number)?.toDouble(),
             engagementTime = (map["engagementTime"] as? Number)?.toDouble(),
+            goalId = map["goalId"] as? String,
+            conversions = (map["conversions"] as? Number)?.toLong(),
+            conversionEvents = (map["conversionEvents"] as? Number)?.toLong(),
+            conversionRate = (map["conversionRate"] as? Number)?.toDouble(),
         )
     }
 }

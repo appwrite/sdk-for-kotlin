@@ -69,6 +69,12 @@ data class BillingPlan(
     val screenshotsGenerated: Long,
 
     /**
+     * Code review credits included per month
+     */
+    @SerializedName("reviewCredits")
+    val reviewCredits: Long,
+
+    /**
      * Members
      */
     @SerializedName("members")
@@ -237,6 +243,12 @@ data class BillingPlan(
     val domains: Long,
 
     /**
+     * Analytics properties per project. 0 means unlimited.
+     */
+    @SerializedName("analyticsProperties")
+    val analyticsProperties: Long,
+
+    /**
      * Activity log days
      */
     @SerializedName("activityLogs")
@@ -271,6 +283,60 @@ data class BillingPlan(
      */
     @SerializedName("alertLimit")
     val alertLimit: Long,
+
+    /**
+     * Maximum usage monitors per project. 0 means unlimited.
+     */
+    @SerializedName("monitors")
+    val monitors: Long,
+
+    /**
+     * Maximum synthetic checks (HTTP, DNS, TCP and SMTP monitors) per organization. 0 means unlimited; checks past the included ones are billed through the probes addon.
+     */
+    @SerializedName("probes")
+    val probes: Long,
+
+    /**
+     * Does the plan allow synthetic checks (HTTP, DNS, TCP and SMTP monitors) or only usage and budget monitors.
+     */
+    @SerializedName("monitorsAllowProbes")
+    val monitorsAllowProbes: Boolean,
+
+    /**
+     * Seconds between usage monitor evaluations.
+     */
+    @SerializedName("alertInterval")
+    val alertInterval: Long,
+
+    /**
+     * Shortest seconds between two checks of a synthetic check. 0 means the plan sets no minimum.
+     */
+    @SerializedName("probeInterval")
+    val probeInterval: Long,
+
+    /**
+     * Maximum escalations per organization. 0 means unlimited.
+     */
+    @SerializedName("escalations")
+    val escalations: Long,
+
+    /**
+     * Maximum steps per escalation. 0 means unlimited.
+     */
+    @SerializedName("escalationSteps")
+    val escalationSteps: Long,
+
+    /**
+     * Most times an escalation's steps run again. Null when the plan does not cap repeats.
+     */
+    @SerializedName("escalationRepeat")
+    var escalationRepeat: Long?,
+
+    /**
+     * Days resolved alerts are kept. 0 means they are kept indefinitely.
+     */
+    @SerializedName("alertRetention")
+    val alertRetention: Long,
 
     /**
      * Additional resources. Null when the plan does not support usage billing.
@@ -367,6 +433,12 @@ data class BillingPlan(
      */
     @SerializedName("supportsDedicatedDatabases")
     val supportsDedicatedDatabases: Boolean,
+
+    /**
+     * Does plan support the AI service.
+     */
+    @SerializedName("supportsAI")
+    val supportsAI: Boolean,
 
     /**
      * Does plan support blocking disposable email addresses.
@@ -494,6 +566,7 @@ data class BillingPlan(
         "storage" to storage as Any,
         "imageTransformations" to imageTransformations as Any,
         "screenshotsGenerated" to screenshotsGenerated as Any,
+        "reviewCredits" to reviewCredits as Any,
         "members" to members as Any?,
         "webhooks" to webhooks as Any,
         "wafRules" to wafRules as Any,
@@ -522,12 +595,22 @@ data class BillingPlan(
         "topics" to topics as Any,
         "authPhone" to authPhone as Any,
         "domains" to domains as Any,
+        "analyticsProperties" to analyticsProperties as Any,
         "activityLogs" to activityLogs as Any?,
         "usageLogs" to usageLogs as Any,
         "usageLogsIntervals" to usageLogsIntervals as Any?,
         "usageAggregateOnlyMetrics" to usageAggregateOnlyMetrics as Any?,
         "projectInactivityDays" to projectInactivityDays as Any,
         "alertLimit" to alertLimit as Any,
+        "monitors" to monitors as Any,
+        "probes" to probes as Any,
+        "monitorsAllowProbes" to monitorsAllowProbes as Any,
+        "alertInterval" to alertInterval as Any,
+        "probeInterval" to probeInterval as Any,
+        "escalations" to escalations as Any,
+        "escalationSteps" to escalationSteps as Any,
+        "escalationRepeat" to escalationRepeat as Any?,
+        "alertRetention" to alertRetention as Any,
         "usage" to usage?.toMap() as Any?,
         "addons" to addons.toMap() as Any,
         "budgetCapEnabled" to budgetCapEnabled as Any,
@@ -544,6 +627,7 @@ data class BillingPlan(
         "supportsOrganizationRoles" to supportsOrganizationRoles as Any,
         "supportsCredits" to supportsCredits as Any,
         "supportsDedicatedDatabases" to supportsDedicatedDatabases as Any,
+        "supportsAI" to supportsAI as Any,
         "supportsDisposableEmailValidation" to supportsDisposableEmailValidation as Any,
         "supportsCanonicalEmailValidation" to supportsCanonicalEmailValidation as Any,
         "supportsFreeEmailValidation" to supportsFreeEmailValidation as Any,
@@ -580,6 +664,7 @@ data class BillingPlan(
             storage = ((if (map.containsKey("storage")) map["storage"] else 0) as Number).toLong(),
             imageTransformations = ((if (map.containsKey("imageTransformations")) map["imageTransformations"] else 0) as Number).toLong(),
             screenshotsGenerated = ((if (map.containsKey("screenshotsGenerated")) map["screenshotsGenerated"] else 0) as Number).toLong(),
+            reviewCredits = ((if (map.containsKey("reviewCredits")) map["reviewCredits"] else 0) as Number).toLong(),
             members = (map["members"] as? Number)?.toLong(),
             webhooks = ((if (map.containsKey("webhooks")) map["webhooks"] else 0) as Number).toLong(),
             wafRules = ((if (map.containsKey("wafRules")) map["wafRules"] else 0) as Number).toLong(),
@@ -608,12 +693,22 @@ data class BillingPlan(
             topics = ((if (map.containsKey("topics")) map["topics"] else 0) as Number).toLong(),
             authPhone = ((if (map.containsKey("authPhone")) map["authPhone"] else 0) as Number).toLong(),
             domains = ((if (map.containsKey("domains")) map["domains"] else 0) as Number).toLong(),
+            analyticsProperties = ((if (map.containsKey("analyticsProperties")) map["analyticsProperties"] else 0) as Number).toLong(),
             activityLogs = (map["activityLogs"] as? Number)?.toLong(),
             usageLogs = ((if (map.containsKey("usageLogs")) map["usageLogs"] else 0) as Number).toLong(),
             usageLogsIntervals = map["usageLogsIntervals"] as? List<String>,
             usageAggregateOnlyMetrics = map["usageAggregateOnlyMetrics"] as? List<String>,
             projectInactivityDays = ((if (map.containsKey("projectInactivityDays")) map["projectInactivityDays"] else 0) as Number).toLong(),
             alertLimit = ((if (map.containsKey("alertLimit")) map["alertLimit"] else 80) as Number).toLong(),
+            monitors = ((if (map.containsKey("monitors")) map["monitors"] else 0) as Number).toLong(),
+            probes = ((if (map.containsKey("probes")) map["probes"] else 0) as Number).toLong(),
+            monitorsAllowProbes = (if (map.containsKey("monitorsAllowProbes")) map["monitorsAllowProbes"] else true) as Boolean,
+            alertInterval = ((if (map.containsKey("alertInterval")) map["alertInterval"] else 0) as Number).toLong(),
+            probeInterval = ((if (map.containsKey("probeInterval")) map["probeInterval"] else 0) as Number).toLong(),
+            escalations = ((if (map.containsKey("escalations")) map["escalations"] else 0) as Number).toLong(),
+            escalationSteps = ((if (map.containsKey("escalationSteps")) map["escalationSteps"] else 0) as Number).toLong(),
+            escalationRepeat = (map["escalationRepeat"] as? Number)?.toLong(),
+            alertRetention = ((if (map.containsKey("alertRetention")) map["alertRetention"] else 0) as Number).toLong(),
             usage = (map["usage"] as? Map<String, Any>)?.let { UsageBillingPlan.from(map = it) },
             addons = BillingPlanAddon.from(map = map["addons"] as Map<String, Any>),
             budgetCapEnabled = (if (map.containsKey("budgetCapEnabled")) map["budgetCapEnabled"] else false) as Boolean,
@@ -630,6 +725,7 @@ data class BillingPlan(
             supportsOrganizationRoles = (if (map.containsKey("supportsOrganizationRoles")) map["supportsOrganizationRoles"] else true) as Boolean,
             supportsCredits = (if (map.containsKey("supportsCredits")) map["supportsCredits"] else false) as Boolean,
             supportsDedicatedDatabases = (if (map.containsKey("supportsDedicatedDatabases")) map["supportsDedicatedDatabases"] else false) as Boolean,
+            supportsAI = (if (map.containsKey("supportsAI")) map["supportsAI"] else false) as Boolean,
             supportsDisposableEmailValidation = (if (map.containsKey("supportsDisposableEmailValidation")) map["supportsDisposableEmailValidation"] else false) as Boolean,
             supportsCanonicalEmailValidation = (if (map.containsKey("supportsCanonicalEmailValidation")) map["supportsCanonicalEmailValidation"] else false) as Boolean,
             supportsFreeEmailValidation = (if (map.containsKey("supportsFreeEmailValidation")) map["supportsFreeEmailValidation"] else false) as Boolean,

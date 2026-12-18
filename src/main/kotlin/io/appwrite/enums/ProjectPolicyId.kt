@@ -42,7 +42,9 @@ enum class ProjectPolicyId(val value: String) {
     @SerializedName("passkey")
     PASSKEY("passkey"),
     @SerializedName("account-devices")
-    ACCOUNT_DEVICES("account-devices");
+    ACCOUNT_DEVICES("account-devices"),
+    @SerializedName("ai-data")
+    AI_DATA("ai-data");
 
     override fun toString() = value
 }

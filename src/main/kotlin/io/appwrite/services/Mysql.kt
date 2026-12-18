@@ -52,7 +52,7 @@ class Mysql(client: Client) : Service(client) {
      *
      * @param databaseId Database ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param name Database display name. Max length: 128 chars.
-     * @param version Database engine version. Defaults to latest for selected engine.
+     * @param version Database engine version. Omit to use the recommended default version for the selected engine, which may be lower than the latest supported version.
      * @param specification Specification identifier. Drives the allocated CPU, memory, storage, storage class, and connection ceiling.
      * @param replicas Number of high availability replicas (0-5). High availability is enabled when greater than 0.
      * @param syncMode Replication sync mode preference. Allowed values: async, sync, quorum.
@@ -1198,10 +1198,6 @@ class Mysql(client: Client) : Service(client) {
      * @param maxConnections Client-connection ceiling the pooler accepts. Supported on MySQL and MariaDB only; the PostgreSQL pooler has no client cap, so set networkMaxConnections on the database instead.
      * @param defaultPoolSize Default pool size per user.
      * @param readWriteSplitting Route SELECTs to HA replicas, writes and locked reads to the primary. Off by default, and only takes effect while HA is enabled. Replication is asynchronous, so a read issued immediately after a write may not observe it.
-     * @param poolerCpuRequest Pooler sidecar CPU request override (Kubernetes quantity, e.g. "250m" or "1"). Leave null for the proportional default (5% of DB CPU, floor 100m).
-     * @param poolerCpuLimit Pooler sidecar CPU limit override (Kubernetes quantity, e.g. "500m" or "1"). Leave null for the proportional default (10% of DB CPU, floor 200m). Changing this field rolls the database pod.
-     * @param poolerMemoryRequest Pooler sidecar memory request override (Kubernetes quantity, e.g. "128Mi" or "1Gi"). Leave null for the proportional default (7.5% of DB memory, floor 64Mi).
-     * @param poolerMemoryLimit Pooler sidecar memory limit override (Kubernetes quantity, e.g. "256Mi" or "1Gi"). Leave null for the proportional default (15% of DB memory, floor 128Mi). Changing this field rolls the database pod.
      * @return [io.appwrite.models.DedicatedDatabasePooler]
      */
     @JvmOverloads
@@ -1212,10 +1208,6 @@ class Mysql(client: Client) : Service(client) {
         maxConnections: Long? = null,
         defaultPoolSize: Long? = null,
         readWriteSplitting: Boolean? = null,
-        poolerCpuRequest: String? = null,
-        poolerCpuLimit: String? = null,
-        poolerMemoryRequest: String? = null,
-        poolerMemoryLimit: String? = null,
     ): io.appwrite.models.DedicatedDatabasePooler {
         if (databaseId.isEmpty()) {
             throw AppwriteException("Missing required parameter: \"databaseId\"")
@@ -1228,10 +1220,6 @@ class Mysql(client: Client) : Service(client) {
             "maxConnections" to maxConnections,
             "defaultPoolSize" to defaultPoolSize,
             "readWriteSplitting" to readWriteSplitting,
-            "poolerCpuRequest" to poolerCpuRequest,
-            "poolerCpuLimit" to poolerCpuLimit,
-            "poolerMemoryRequest" to poolerMemoryRequest,
-            "poolerMemoryLimit" to poolerMemoryLimit,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),

@@ -54,7 +54,9 @@ enum class AnalyticsDimension(val value: String) {
     @SerializedName("eventName")
     EVENTNAME("eventName"),
     @SerializedName("props")
-    PROPS("props");
+    PROPS("props"),
+    @SerializedName("goal")
+    GOAL("goal");
 
     override fun toString() = value
 }

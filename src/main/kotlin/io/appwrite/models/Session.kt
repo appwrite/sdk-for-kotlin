@@ -187,6 +187,84 @@ data class Session(
     @SerializedName("mfaUpdatedAt")
     val mfaUpdatedAt: String,
 
+    /**
+     * City
+     */
+    @SerializedName("city")
+    var city: String?,
+
+    /**
+     * Name of timezone
+     */
+    @SerializedName("timeZone")
+    var timeZone: String?,
+
+    /**
+     * Postal code
+     */
+    @SerializedName("postalCode")
+    var postalCode: String?,
+
+    /**
+     * Latitude
+     */
+    @SerializedName("latitude")
+    var latitude: Double?,
+
+    /**
+     * Longitude
+     */
+    @SerializedName("longitude")
+    var longitude: Double?,
+
+    /**
+     * Continent code in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/List_of_country_codes) two-character format
+     */
+    @SerializedName("continentCode")
+    var continentCode: String?,
+
+    /**
+     * Weather code associated with the session location
+     */
+    @SerializedName("weatherCode")
+    var weatherCode: String?,
+
+    /**
+     * Autonomous System Number (ASN) of the session IP
+     */
+    @SerializedName("autonomousSystemNumber")
+    var autonomousSystemNumber: String?,
+
+    /**
+     * Organization that owns the ASN
+     */
+    @SerializedName("autonomousSystemOrganization")
+    var autonomousSystemOrganization: String?,
+
+    /**
+     * Connection type of the session IP (e.g. cable, cellular, corporate)
+     */
+    @SerializedName("connectionType")
+    var connectionType: String?,
+
+    /**
+     * User type classification of the session IP (e.g. residential, business, hosting)
+     */
+    @SerializedName("connectionUsageType")
+    var connectionUsageType: String?,
+
+    /**
+     * Registered organization of the session IP
+     */
+    @SerializedName("connectionOrganization")
+    var connectionOrganization: String?,
+
+    /**
+     * Internet service provider of the session IP
+     */
+    @SerializedName("isp")
+    var isp: String?,
+
 ) {
     fun toMap(): Map<String, Any?> = mapOf(
         "\$id" to id as Any,
@@ -219,6 +297,19 @@ data class Session(
         "factors" to factors as Any,
         "secret" to secret as Any,
         "mfaUpdatedAt" to mfaUpdatedAt as Any,
+        "city" to city as Any?,
+        "timeZone" to timeZone as Any?,
+        "postalCode" to postalCode as Any?,
+        "latitude" to latitude as Any?,
+        "longitude" to longitude as Any?,
+        "continentCode" to continentCode as Any?,
+        "weatherCode" to weatherCode as Any?,
+        "autonomousSystemNumber" to autonomousSystemNumber as Any?,
+        "autonomousSystemOrganization" to autonomousSystemOrganization as Any?,
+        "connectionType" to connectionType as Any?,
+        "connectionUsageType" to connectionUsageType as Any?,
+        "connectionOrganization" to connectionOrganization as Any?,
+        "isp" to isp as Any?,
     )
 
     companion object {
@@ -256,6 +347,19 @@ data class Session(
             factors = (if (map.containsKey("factors")) map["factors"] else listOf<Any?>()) as List<String>,
             secret = (if (map.containsKey("secret")) map["secret"] else "") as String,
             mfaUpdatedAt = (if (map.containsKey("mfaUpdatedAt")) map["mfaUpdatedAt"] else "") as String,
+            city = map["city"] as? String,
+            timeZone = map["timeZone"] as? String,
+            postalCode = map["postalCode"] as? String,
+            latitude = (map["latitude"] as? Number)?.toDouble(),
+            longitude = (map["longitude"] as? Number)?.toDouble(),
+            continentCode = map["continentCode"] as? String,
+            weatherCode = map["weatherCode"] as? String,
+            autonomousSystemNumber = map["autonomousSystemNumber"] as? String,
+            autonomousSystemOrganization = map["autonomousSystemOrganization"] as? String,
+            connectionType = map["connectionType"] as? String,
+            connectionUsageType = map["connectionUsageType"] as? String,
+            connectionOrganization = map["connectionOrganization"] as? String,
+            isp = map["isp"] as? String,
         )
     }
 }

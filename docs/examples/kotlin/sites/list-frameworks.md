@@ -11,6 +11,7 @@ val client = Client()
 val sites = Sites(client)
 
 val response = sites.listFrameworks(
-    total = false // optional
+    total = false, // optional
+    queries = listOf() // optional
 )
 ```

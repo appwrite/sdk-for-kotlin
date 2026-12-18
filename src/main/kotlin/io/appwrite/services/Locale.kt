@@ -44,16 +44,19 @@ class Locale(client: Client) : Service(client) {
      * List of all locale codes in [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).
      *
      * @param total When set to false, the total count returned will be 0 and will not be calculated.
+     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: code, name
      * @return [io.appwrite.models.LocaleCodeList]
      */
     @JvmOverloads
     @Throws(AppwriteException::class)
     suspend fun listCodes(
         total: Boolean? = null,
+        queries: List<String>? = null,
     ): io.appwrite.models.LocaleCodeList {
         val apiPath = "/locale/codes"
         val apiParams = mutableMapOf<String, Any?>(
             "total" to total,
+            "queries" to queries,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
@@ -76,16 +79,19 @@ class Locale(client: Client) : Service(client) {
      * List of all continents. You can use the locale header to get the data in a supported language.
      *
      * @param total When set to false, the total count returned will be 0 and will not be calculated.
+     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code
      * @return [io.appwrite.models.ContinentList]
      */
     @JvmOverloads
     @Throws(AppwriteException::class)
     suspend fun listContinents(
         total: Boolean? = null,
+        queries: List<String>? = null,
     ): io.appwrite.models.ContinentList {
         val apiPath = "/locale/continents"
         val apiParams = mutableMapOf<String, Any?>(
             "total" to total,
+            "queries" to queries,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
@@ -108,16 +114,19 @@ class Locale(client: Client) : Service(client) {
      * List of all countries. You can use the locale header to get the data in a supported language.
      *
      * @param total When set to false, the total count returned will be 0 and will not be calculated.
+     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code
      * @return [io.appwrite.models.CountryList]
      */
     @JvmOverloads
     @Throws(AppwriteException::class)
     suspend fun listCountries(
         total: Boolean? = null,
+        queries: List<String>? = null,
     ): io.appwrite.models.CountryList {
         val apiPath = "/locale/countries"
         val apiParams = mutableMapOf<String, Any?>(
             "total" to total,
+            "queries" to queries,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
@@ -140,16 +149,19 @@ class Locale(client: Client) : Service(client) {
      * List of all countries that are currently members of the EU. You can use the locale header to get the data in a supported language.
      *
      * @param total When set to false, the total count returned will be 0 and will not be calculated.
+     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code
      * @return [io.appwrite.models.CountryList]
      */
     @JvmOverloads
     @Throws(AppwriteException::class)
     suspend fun listCountriesEU(
         total: Boolean? = null,
+        queries: List<String>? = null,
     ): io.appwrite.models.CountryList {
         val apiPath = "/locale/countries/eu"
         val apiParams = mutableMapOf<String, Any?>(
             "total" to total,
+            "queries" to queries,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
@@ -172,16 +184,19 @@ class Locale(client: Client) : Service(client) {
      * List of all countries phone codes. You can use the locale header to get the data in a supported language.
      *
      * @param total When set to false, the total count returned will be 0 and will not be calculated.
+     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: code, countryCode, countryName
      * @return [io.appwrite.models.PhoneList]
      */
     @JvmOverloads
     @Throws(AppwriteException::class)
     suspend fun listCountriesPhones(
         total: Boolean? = null,
+        queries: List<String>? = null,
     ): io.appwrite.models.PhoneList {
         val apiPath = "/locale/countries/phones"
         val apiParams = mutableMapOf<String, Any?>(
             "total" to total,
+            "queries" to queries,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
@@ -204,16 +219,19 @@ class Locale(client: Client) : Service(client) {
      * List of all currencies, including currency symbol, name, plural, and decimal digits for all major and minor currencies. You can use the locale header to get the data in a supported language.
      *
      * @param total When set to false, the total count returned will be 0 and will not be calculated.
+     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: symbol, name, symbolNative, decimalDigits, rounding, code, namePlural
      * @return [io.appwrite.models.CurrencyList]
      */
     @JvmOverloads
     @Throws(AppwriteException::class)
     suspend fun listCurrencies(
         total: Boolean? = null,
+        queries: List<String>? = null,
     ): io.appwrite.models.CurrencyList {
         val apiPath = "/locale/currencies"
         val apiParams = mutableMapOf<String, Any?>(
             "total" to total,
+            "queries" to queries,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
@@ -236,16 +254,19 @@ class Locale(client: Client) : Service(client) {
      * List of all languages classified by ISO 639-1 including 2-letter code, name in English, and name in the respective language.
      *
      * @param total When set to false, the total count returned will be 0 and will not be calculated.
+     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code, nativeName
      * @return [io.appwrite.models.LanguageList]
      */
     @JvmOverloads
     @Throws(AppwriteException::class)
     suspend fun listLanguages(
         total: Boolean? = null,
+        queries: List<String>? = null,
     ): io.appwrite.models.LanguageList {
         val apiPath = "/locale/languages"
         val apiParams = mutableMapOf<String, Any?>(
             "total" to total,
+            "queries" to queries,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),

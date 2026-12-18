@@ -228,6 +228,7 @@ class Messaging(client: Client) : Service(client) {
      * @param critical If set to true, the notification will be marked as critical. This requires the app to have the critical notification entitlement. Available only for iOS Platform.
      * @param priority Set the notification priority. "normal" will consider device state and may not deliver notifications immediately. "high" will always attempt to immediately deliver the notification.
      * @param channelId ID of the notification channel to deliver the notification on. The app must have already created a channel with this ID, otherwise the channel from the app manifest is used. Available only for Android Platform.
+     * @param mutableContent If set to true, iOS runs the app's notification service extension before showing the notification, so it can change the content. Pushes with an image always set it. Available only for iOS Platform.
      * @return [io.appwrite.models.Message]
      */
     @JvmOverloads
@@ -253,6 +254,7 @@ class Messaging(client: Client) : Service(client) {
         critical: Boolean? = null,
         priority: io.appwrite.enums.MessagePriority? = null,
         channelId: String? = null,
+        mutableContent: Boolean? = null,
     ): io.appwrite.models.Message {
         val apiPath = "/messaging/messages/push"
         val apiParams = mutableMapOf<String, Any?>(
@@ -276,6 +278,7 @@ class Messaging(client: Client) : Service(client) {
             "critical" to critical,
             "priority" to priority,
             "channelId" to channelId,
+            "mutableContent" to mutableContent,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
@@ -319,6 +322,7 @@ class Messaging(client: Client) : Service(client) {
      * @param critical If set to true, the notification will be marked as critical. This requires the app to have the critical notification entitlement. Available only for iOS Platform.
      * @param priority Set the notification priority. "normal" will consider device battery state and may send notifications later. "high" will always attempt to immediately deliver the notification.
      * @param channelId ID of the notification channel to deliver the notification on. The app must have already created a channel with this ID, otherwise the channel from the app manifest is used. Pass an empty string to clear it. Available only for Android platforms.
+     * @param mutableContent If set to true, iOS runs the app's notification service extension before showing the notification, so it can change the content. Pushes with an image always set it. Available only for iOS Platform.
      * @return [io.appwrite.models.Message]
      */
     @JvmOverloads
@@ -344,6 +348,7 @@ class Messaging(client: Client) : Service(client) {
         critical: Boolean? = null,
         priority: io.appwrite.enums.MessagePriority? = null,
         channelId: String? = null,
+        mutableContent: Boolean? = null,
     ): io.appwrite.models.Message {
         if (messageId.isEmpty()) {
             throw AppwriteException("Missing required parameter: \"messageId\"")
@@ -371,6 +376,7 @@ class Messaging(client: Client) : Service(client) {
             "critical" to critical,
             "priority" to priority,
             "channelId" to channelId,
+            "mutableContent" to mutableContent,
         )
         val apiHeaders = mutableMapOf<String, String>(
             "X-Appwrite-Project" to client.config["project"].orEmpty(),
@@ -2429,6 +2435,100 @@ class Messaging(client: Client) : Service(client) {
             "name" to name,
             "enabled" to enabled,
             "customerId" to customerId,
+            "apiKey" to apiKey,
+            "from" to from,
+        )
+        val apiHeaders = mutableMapOf<String, String>(
+            "X-Appwrite-Project" to client.config["project"].orEmpty(),
+            "content-type" to "application/json",
+            "accept" to "application/json",
+        )
+        val converter: (Any) -> io.appwrite.models.Provider = {
+            io.appwrite.models.Provider.from(map = it as Map<String, Any>)
+        }
+        return client.call(
+            "PATCH",
+            apiPath,
+            apiHeaders,
+            apiParams,
+            responseType = io.appwrite.models.Provider::class.java,
+            converter,
+        )
+    }
+
+    /**
+     * Create a new Telnyx provider.
+     *
+     * @param providerId Provider ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param name Provider name.
+     * @param from Sender Phone number. Format this number with a leading '+' and a country code, e.g., +16175551212.
+     * @param apiKey Telnyx API key.
+     * @param enabled Set as enabled.
+     * @return [io.appwrite.models.Provider]
+     */
+    @JvmOverloads
+    @Throws(AppwriteException::class)
+    suspend fun createTelnyxProvider(
+        providerId: String,
+        name: String,
+        from: String? = null,
+        apiKey: String? = null,
+        enabled: Boolean? = null,
+    ): io.appwrite.models.Provider {
+        val apiPath = "/messaging/providers/telnyx"
+        val apiParams = mutableMapOf<String, Any?>(
+            "providerId" to providerId,
+            "name" to name,
+            "from" to from,
+            "apiKey" to apiKey,
+            "enabled" to enabled,
+        )
+        val apiHeaders = mutableMapOf<String, String>(
+            "X-Appwrite-Project" to client.config["project"].orEmpty(),
+            "content-type" to "application/json",
+            "accept" to "application/json",
+        )
+        val converter: (Any) -> io.appwrite.models.Provider = {
+            io.appwrite.models.Provider.from(map = it as Map<String, Any>)
+        }
+        return client.call(
+            "POST",
+            apiPath,
+            apiHeaders,
+            apiParams,
+            responseType = io.appwrite.models.Provider::class.java,
+            converter,
+        )
+    }
+
+    /**
+     * Update the Telnyx provider.
+     *
+     * @param providerId Provider ID.
+     * @param name Provider name.
+     * @param enabled Set as enabled.
+     * @param apiKey Telnyx API key.
+     * @param from Sender Phone number. Format this number with a leading '+' and a country code, e.g., +16175551212.
+     * @return [io.appwrite.models.Provider]
+     */
+    @JvmOverloads
+    @Throws(AppwriteException::class)
+    suspend fun updateTelnyxProvider(
+        providerId: String,
+        name: String? = null,
+        enabled: Boolean? = null,
+        apiKey: String? = null,
+        from: String? = null,
+    ): io.appwrite.models.Provider {
+        if (providerId.isEmpty()) {
+            throw AppwriteException("Missing required parameter: \"providerId\"")
+        }
+        val apiPath = ("/messaging/providers/telnyx/{providerId}"
+            .replace("{providerId}", Client.encodePath(providerId))
+        )
+        val apiParams = mutableMapOf<String, Any?>(
+            "name" to name,
+            "enabled" to enabled,
             "apiKey" to apiKey,
             "from" to from,
         )

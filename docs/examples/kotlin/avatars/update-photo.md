@@ -12,6 +12,7 @@ val client = Client()
 val avatars = Avatars(client)
 
 val response = avatars.updatePhoto(
-    file = InputFile.fromPath("file.png")
+    file = InputFile.fromPath("file.png"),
+    userId = "<USER_ID>" // optional
 )
 ```

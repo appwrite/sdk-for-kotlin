@@ -15,7 +15,7 @@ val response = domains.updateRecordNS(
     recordId = "<RECORD_ID>",
     name = "",
     value = "<VALUE>",
-    ttl = 1,
+    ttl = 1, // optional
     comment = "<COMMENT>" // optional
 )
 ```

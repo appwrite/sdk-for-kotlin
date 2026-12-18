@@ -507,6 +507,241 @@ class Analytics(client: Client) : Service(client) {
     }
 
     /**
+     * List the goals of an analytics property.
+     *
+     * @param propertyId Analytics property unique ID.
+     * @param queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, type, eventName
+     * @param search Search term to filter your list results. Matches the goal ID, name, event name and page path. Max length: 256 chars.
+     * @param total When set to false, the total count returned will be 0 and will not be calculated.
+     * @return [io.appwrite.models.AnalyticsGoalList]
+     */
+    @JvmOverloads
+    @Throws(AppwriteException::class)
+    suspend fun listGoals(
+        propertyId: String,
+        queries: List<String>? = null,
+        search: String? = null,
+        total: Boolean? = null,
+    ): io.appwrite.models.AnalyticsGoalList {
+        if (propertyId.isEmpty()) {
+            throw AppwriteException("Missing required parameter: \"propertyId\"")
+        }
+        val apiPath = ("/analytics/properties/{propertyId}/goals"
+            .replace("{propertyId}", Client.encodePath(propertyId))
+        )
+        val apiParams = mutableMapOf<String, Any?>(
+            "queries" to queries,
+            "search" to search,
+            "total" to total,
+        )
+        val apiHeaders = mutableMapOf<String, String>(
+            "X-Appwrite-Project" to client.config["project"].orEmpty(),
+            "accept" to "application/json",
+        )
+        val converter: (Any) -> io.appwrite.models.AnalyticsGoalList = {
+            io.appwrite.models.AnalyticsGoalList.from(map = it as Map<String, Any>)
+        }
+        return client.call(
+            "GET",
+            apiPath,
+            apiHeaders,
+            apiParams,
+            responseType = io.appwrite.models.AnalyticsGoalList::class.java,
+            converter,
+        )
+    }
+
+    /**
+     * Create a goal on an analytics property. An `event` goal completes on a custom event name; a `page` goal completes on a view of a matching path, where `*` matches within one path segment and `**` across segments. Either can be narrowed with `props.<key>` queries.
+     *
+     * @param propertyId Analytics property unique ID.
+     * @param goalId Unique ID. Choose a custom ID or generate a random ID with `ID.unique()`. Max length is 36 chars.
+     * @param name Goal name. Max length: 128 chars.
+     * @param type Goal type: `event` matches a custom event name, `page` matches a page or screen path.
+     * @param eventName Custom event name an `event` goal completes on. Max length: 64 chars.
+     * @param pagePath Path a `page` goal completes on, e.g. `/pricing` or `/blog/\**`. Max length: 2048 chars.
+     * @param queries Up to 5 custom prop filters the completing event must also match, e.g. `equal("props.plan", ["pro"])`. Allowed methods: equal, notEqual, contains, startsWith, endsWith.
+     * @return [io.appwrite.models.AnalyticsGoal]
+     */
+    @JvmOverloads
+    @Throws(AppwriteException::class)
+    suspend fun createGoal(
+        propertyId: String,
+        goalId: String,
+        name: String,
+        type: io.appwrite.enums.AnalyticsGoalType,
+        eventName: String? = null,
+        pagePath: String? = null,
+        queries: List<String>? = null,
+    ): io.appwrite.models.AnalyticsGoal {
+        if (propertyId.isEmpty()) {
+            throw AppwriteException("Missing required parameter: \"propertyId\"")
+        }
+        val apiPath = ("/analytics/properties/{propertyId}/goals"
+            .replace("{propertyId}", Client.encodePath(propertyId))
+        )
+        val apiParams = mutableMapOf<String, Any?>(
+            "goalId" to goalId,
+            "name" to name,
+            "type" to type,
+            "eventName" to eventName,
+            "pagePath" to pagePath,
+            "queries" to queries,
+        )
+        val apiHeaders = mutableMapOf<String, String>(
+            "X-Appwrite-Project" to client.config["project"].orEmpty(),
+            "content-type" to "application/json",
+            "accept" to "application/json",
+        )
+        val converter: (Any) -> io.appwrite.models.AnalyticsGoal = {
+            io.appwrite.models.AnalyticsGoal.from(map = it as Map<String, Any>)
+        }
+        return client.call(
+            "POST",
+            apiPath,
+            apiHeaders,
+            apiParams,
+            responseType = io.appwrite.models.AnalyticsGoal::class.java,
+            converter,
+        )
+    }
+
+    /**
+     * Get an analytics goal by its unique ID.
+     *
+     * @param propertyId Analytics property unique ID.
+     * @param goalId Goal unique ID.
+     * @return [io.appwrite.models.AnalyticsGoal]
+     */
+    @Throws(AppwriteException::class)
+    suspend fun getGoal(
+        propertyId: String,
+        goalId: String,
+    ): io.appwrite.models.AnalyticsGoal {
+        if (propertyId.isEmpty()) {
+            throw AppwriteException("Missing required parameter: \"propertyId\"")
+        }
+        if (goalId.isEmpty()) {
+            throw AppwriteException("Missing required parameter: \"goalId\"")
+        }
+        val apiPath = ("/analytics/properties/{propertyId}/goals/{goalId}"
+            .replace("{propertyId}", Client.encodePath(propertyId))
+            .replace("{goalId}", Client.encodePath(goalId))
+        )
+        val apiParams = mutableMapOf<String, Any?>()
+        val apiHeaders = mutableMapOf<String, String>(
+            "X-Appwrite-Project" to client.config["project"].orEmpty(),
+            "accept" to "application/json",
+        )
+        val converter: (Any) -> io.appwrite.models.AnalyticsGoal = {
+            io.appwrite.models.AnalyticsGoal.from(map = it as Map<String, Any>)
+        }
+        return client.call(
+            "GET",
+            apiPath,
+            apiHeaders,
+            apiParams,
+            responseType = io.appwrite.models.AnalyticsGoal::class.java,
+            converter,
+        )
+    }
+
+    /**
+     * Update an analytics goal. Only the attributes you pass are changed; omitted attributes keep their current value. Switching `type` also needs the matching `eventName` or `pagePath`, and an empty value for the other.
+     *
+     * @param propertyId Analytics property unique ID.
+     * @param goalId Goal unique ID.
+     * @param name Goal name. Max length: 128 chars.
+     * @param type Goal type: `event` matches a custom event name, `page` matches a page or screen path.
+     * @param eventName Custom event name an `event` goal completes on. Max length: 64 chars.
+     * @param pagePath Path a `page` goal completes on, e.g. `/pricing` or `/blog/\**`. Max length: 2048 chars.
+     * @param queries Up to 5 custom prop filters the completing event must also match. Pass an empty list to remove them.
+     * @return [io.appwrite.models.AnalyticsGoal]
+     */
+    @JvmOverloads
+    @Throws(AppwriteException::class)
+    suspend fun updateGoal(
+        propertyId: String,
+        goalId: String,
+        name: String? = null,
+        type: io.appwrite.enums.AnalyticsGoalType? = null,
+        eventName: String? = null,
+        pagePath: String? = null,
+        queries: List<String>? = null,
+    ): io.appwrite.models.AnalyticsGoal {
+        if (propertyId.isEmpty()) {
+            throw AppwriteException("Missing required parameter: \"propertyId\"")
+        }
+        if (goalId.isEmpty()) {
+            throw AppwriteException("Missing required parameter: \"goalId\"")
+        }
+        val apiPath = ("/analytics/properties/{propertyId}/goals/{goalId}"
+            .replace("{propertyId}", Client.encodePath(propertyId))
+            .replace("{goalId}", Client.encodePath(goalId))
+        )
+        val apiParams = mutableMapOf<String, Any?>(
+            "name" to name,
+            "type" to type,
+            "eventName" to eventName,
+            "pagePath" to pagePath,
+            "queries" to queries,
+        )
+        val apiHeaders = mutableMapOf<String, String>(
+            "X-Appwrite-Project" to client.config["project"].orEmpty(),
+            "content-type" to "application/json",
+            "accept" to "application/json",
+        )
+        val converter: (Any) -> io.appwrite.models.AnalyticsGoal = {
+            io.appwrite.models.AnalyticsGoal.from(map = it as Map<String, Any>)
+        }
+        return client.call(
+            "PATCH",
+            apiPath,
+            apiHeaders,
+            apiParams,
+            responseType = io.appwrite.models.AnalyticsGoal::class.java,
+            converter,
+        )
+    }
+
+    /**
+     * Delete an analytics goal. Its conversions are computed at read time, so no event data is removed.
+     *
+     * @param propertyId Analytics property unique ID.
+     * @param goalId Goal unique ID.
+     * @return [Any]
+     */
+    @Throws(AppwriteException::class)
+    suspend fun deleteGoal(
+        propertyId: String,
+        goalId: String,
+    ): Any {
+        if (propertyId.isEmpty()) {
+            throw AppwriteException("Missing required parameter: \"propertyId\"")
+        }
+        if (goalId.isEmpty()) {
+            throw AppwriteException("Missing required parameter: \"goalId\"")
+        }
+        val apiPath = ("/analytics/properties/{propertyId}/goals/{goalId}"
+            .replace("{propertyId}", Client.encodePath(propertyId))
+            .replace("{goalId}", Client.encodePath(goalId))
+        )
+        val apiParams = mutableMapOf<String, Any?>()
+        val apiHeaders = mutableMapOf<String, String>(
+            "X-Appwrite-Project" to client.config["project"].orEmpty(),
+            "content-type" to "application/json",
+            "accept" to "application/json",
+        )
+        return client.call(
+            "DELETE",
+            apiPath,
+            apiHeaders,
+            apiParams,
+            responseType = Any::class.java,
+        )
+    }
+
+    /**
      * Read analytics metrics (visitors, sessions, pageviews, events, bounceRate, …) for a property over a date range.
      *
      * **Three response shapes**, chosen by `dimensions[]` and `interval`:
@@ -518,16 +753,23 @@ class Analytics(client: Client) : Service(client) {
      *
      * `userId` and `users` cover identified traffic only: events sent with an API key's `userId`, or from a signed-in session on a property with `identifyUsers` on. A `userId` breakdown leaves out anonymous events; returned values are the project's user IDs.
      *
-     * Custom event props: `dimensions[]=props` ranks the prop keys seen in the window, and adding `propKey` ranks the values of that one key. `queries[]` filters on a prop's value with the `props.<key>` attribute, e.g. `equal("props.plan", ["pro"])`.
+     * Custom event props: `dimensions[]=props` ranks the prop keys seen in the window, and adding `propKey` ranks the values of that one key. `queries[]` filters on a prop's value with the `props.<key>` attribute, e.g. `Query.equal("props.plan", ["pro"])`.
+     *
+     * Breakdown rows read from events carry `firstSeen` and `lastSeen`, the first and last event time for that value in the window. For a mobile app, `dimensions[]=props` with `propKey=appVersion` lists its releases with when each was first seen, and `Query.equal("props.appVersion", ["1.2.0", "1.3.0"])` narrows a series or breakdown to those versions.
+     *
+     * **Totals include bots** (crawlers, AI agents, monitors). For human traffic only, filter with `Query.equal("trafficType", ["human"])`; break down by `trafficType`, `botCategory` or `botName` to analyse the bots.
+     *
+     * Goals: pass `goalId` to add `conversions`, `conversionEvents` and `conversionRate` to every row; `visitors` stays the row's full population. `dimensions[]=goal` returns one row per goal, with `value` the goal name, `visitors` its converters and `events` its completions. `goalId` is not available with the `entryPage` and `exitPage` breakdowns yet.
      *
      * Combining `dimensions[]` with `interval` is not supported yet. `queries[]` filters the underlying events using standard Utopia query syntax.
      *
      * @param propertyId Analytics property unique ID.
-     * @param queries Up to 10 filter queries in Utopia syntax. Allowed attributes: country, region, city, browser, browserVersion, operatingSystem, operatingSystemVersion, device, screenSize, referrerSource, channel, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, page, hostname, trafficType, botName, botCategory, userId, eventName, and `props.<key>` for a custom prop. page, userId, eventName and `props.<key>` are only accepted alongside `interval`, or with a breakdown on a dimension other than entryPage, exitPage. Allowed methods: equal, notEqual, contains, startsWith, endsWith. Example: `queries[]=equal("country", ["US"])`.
+     * @param queries Up to 10 filter queries in Utopia syntax. Allowed attributes: country, region, city, browser, browserVersion, operatingSystem, operatingSystemVersion, device, screenSize, referrerSource, channel, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, page, hostname, trafficType, botName, botCategory, userId, eventName, and `props.<key>` for a custom prop. page, userId, eventName and `props.<key>` are only accepted alongside `interval`, or with a breakdown on a dimension other than entryPage, exitPage. Allowed methods: equal, notEqual, contains, startsWith, endsWith. Example: `queries[]={"method":"equal","attribute":"country","values":["US"]}`, which the SDKs build with `Query.equal("country", ["US"])`.
      * @param interval Time bucket size. Omit (null) for a flat aggregate over the whole window. Allowed: 1h, 1d, 1w, 1m.
-     * @param dimensions Dimension to break the metrics down by. One at most for now; the parameter is a list so that cap can be raised without a breaking change. Allowed: country, region, city, browser, browserVersion, operatingSystem, operatingSystemVersion, device, screenSize, referrerSource, channel, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, page, hostname, entryPage, exitPage, trafficType, botName, botCategory, userId, eventName, props.
+     * @param dimensions Dimension to break the metrics down by. One at most for now; the parameter is a list so that cap can be raised without a breaking change. Allowed: country, region, city, browser, browserVersion, operatingSystem, operatingSystemVersion, device, screenSize, referrerSource, channel, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, page, hostname, entryPage, exitPage, trafficType, botName, botCategory, userId, eventName, props, goal.
      * @param propKey Custom prop key whose values to rank, with `dimensions[]=props`. Omit to rank the prop keys themselves.
-     * @param dateRange Date range shorthand (e.g. 7d, 30d). Ignored for any bound you supply explicitly via startAt/endAt.
+     * @param goalId Goal whose conversions to add to every row. Omit for no conversion columns.
+     * @param dateRange Date range shorthand: `<N>h`, `<N>d`, `<N>w`, `<N>m` or `<N>mo` (calendar months), or `all` for everything the plan retains. Ignored when you pass `startAt`; with `endAt` alone, the range ends at `endAt`. The response echoes the window read in `startAt` and `endAt`.
      * @param startAt Explicit window start in ISO 8601. Defaults to endAt minus dateRange.
      * @param endAt Explicit window end in ISO 8601. Defaults to the current time.
      * @param limit Maximum number of ranked values to return.
@@ -542,6 +784,7 @@ class Analytics(client: Client) : Service(client) {
         interval: io.appwrite.enums.AnalyticsInterval? = null,
         dimensions: List<io.appwrite.enums.AnalyticsDimension>? = null,
         propKey: String? = null,
+        goalId: String? = null,
         dateRange: String? = null,
         startAt: String? = null,
         endAt: String? = null,
@@ -559,6 +802,7 @@ class Analytics(client: Client) : Service(client) {
             "interval" to interval,
             "dimensions" to dimensions,
             "propKey" to propKey,
+            "goalId" to goalId,
             "dateRange" to dateRange,
             "startAt" to startAt,
             "endAt" to endAt,

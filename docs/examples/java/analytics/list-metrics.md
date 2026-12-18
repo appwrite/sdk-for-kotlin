@@ -21,6 +21,7 @@ try {
         AnalyticsInterval.ONE_HOUR, // interval (optional)
         List.of(AnalyticsDimension.COUNTRY), // dimensions (optional)
         "<PROP_KEY>", // propKey (optional)
+        "<GOAL_ID>", // goalId (optional)
         "<DATE_RANGE>", // dateRange (optional)
         "2020-10-15T06:38:00.000+00:00", // startAt (optional)
         "2020-10-15T06:38:00.000+00:00", // endAt (optional)

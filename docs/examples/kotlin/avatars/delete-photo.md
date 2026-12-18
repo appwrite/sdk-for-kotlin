@@ -10,5 +10,7 @@ val client = Client()
 
 val avatars = Avatars(client)
 
-val response = avatars.deletePhoto()
+val response = avatars.deletePhoto(
+    userId = "<USER_ID>" // optional
+)
 ```

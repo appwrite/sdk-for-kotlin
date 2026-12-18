@@ -182,6 +182,24 @@ data class Site(
     val providerSilentMode: Boolean,
 
     /**
+     * Whether a build summary is posted on pull requests. Commit statuses are still reported when disabled.
+     */
+    @SerializedName("providerComments")
+    val providerComments: Boolean,
+
+    /**
+     * Whether pushes that match the branch and path rules are deployed automatically.
+     */
+    @SerializedName("providerDeployments")
+    val providerDeployments: Boolean,
+
+    /**
+     * Whether the build status is reported on each commit.
+     */
+    @SerializedName("providerStatuses")
+    val providerStatuses: Boolean,
+
+    /**
      * List of branch name patterns that trigger automatic deployments. Supports glob wildcards. Empty list deploys on all branches.
      */
     @SerializedName("providerBranches")
@@ -266,6 +284,9 @@ data class Site(
         "providerBranch" to providerBranch as Any,
         "providerRootDirectory" to providerRootDirectory as Any,
         "providerSilentMode" to providerSilentMode as Any,
+        "providerComments" to providerComments as Any,
+        "providerDeployments" to providerDeployments as Any,
+        "providerStatuses" to providerStatuses as Any,
         "providerBranches" to providerBranches as Any,
         "providerPaths" to providerPaths as Any,
         "buildSpecification" to buildSpecification as Any,
@@ -311,6 +332,9 @@ data class Site(
             providerBranch = (if (map.containsKey("providerBranch")) map["providerBranch"] else "") as String,
             providerRootDirectory = (if (map.containsKey("providerRootDirectory")) map["providerRootDirectory"] else "") as String,
             providerSilentMode = (if (map.containsKey("providerSilentMode")) map["providerSilentMode"] else false) as Boolean,
+            providerComments = (if (map.containsKey("providerComments")) map["providerComments"] else true) as Boolean,
+            providerDeployments = (if (map.containsKey("providerDeployments")) map["providerDeployments"] else true) as Boolean,
+            providerStatuses = (if (map.containsKey("providerStatuses")) map["providerStatuses"] else true) as Boolean,
             providerBranches = (if (map.containsKey("providerBranches")) map["providerBranches"] else listOf<Any?>()) as List<String>,
             providerPaths = (if (map.containsKey("providerPaths")) map["providerPaths"] else listOf<Any?>()) as List<String>,
             buildSpecification = (if (map.containsKey("buildSpecification")) map["buildSpecification"] else "s-1vcpu-512mb") as String,

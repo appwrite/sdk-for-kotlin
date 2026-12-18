@@ -152,6 +152,12 @@ data class Function(
     val commands: String,
 
     /**
+     * Web framework the function runs, such as `express`. Empty for a function written for the Appwrite runtime.
+     */
+    @SerializedName("framework")
+    val framework: String,
+
+    /**
      * Version of Open Runtimes used for the function.
      */
     @SerializedName("version")
@@ -186,6 +192,24 @@ data class Function(
      */
     @SerializedName("providerSilentMode")
     val providerSilentMode: Boolean,
+
+    /**
+     * Whether a build summary is posted on pull requests. Commit statuses are still reported when disabled.
+     */
+    @SerializedName("providerComments")
+    val providerComments: Boolean,
+
+    /**
+     * Whether pushes that match the branch and path rules are deployed automatically.
+     */
+    @SerializedName("providerDeployments")
+    val providerDeployments: Boolean,
+
+    /**
+     * Whether the build status is reported on each commit.
+     */
+    @SerializedName("providerStatuses")
+    val providerStatuses: Boolean,
 
     /**
      * List of branch name patterns that trigger automatic deployments. Supports glob wildcards. Empty list deploys on all branches.
@@ -243,12 +267,16 @@ data class Function(
         "timeout" to timeout as Any,
         "entrypoint" to entrypoint as Any,
         "commands" to commands as Any,
+        "framework" to framework as Any,
         "version" to version as Any,
         "installationId" to installationId as Any,
         "providerRepositoryId" to providerRepositoryId as Any,
         "providerBranch" to providerBranch as Any,
         "providerRootDirectory" to providerRootDirectory as Any,
         "providerSilentMode" to providerSilentMode as Any,
+        "providerComments" to providerComments as Any,
+        "providerDeployments" to providerDeployments as Any,
+        "providerStatuses" to providerStatuses as Any,
         "providerBranches" to providerBranches as Any,
         "providerPaths" to providerPaths as Any,
         "buildSpecification" to buildSpecification as Any,
@@ -285,12 +313,16 @@ data class Function(
             timeout = ((if (map.containsKey("timeout")) map["timeout"] else 15) as Number).toLong(),
             entrypoint = (if (map.containsKey("entrypoint")) map["entrypoint"] else "") as String,
             commands = (if (map.containsKey("commands")) map["commands"] else "") as String,
+            framework = (if (map.containsKey("framework")) map["framework"] else "") as String,
             version = (if (map.containsKey("version")) map["version"] else "v5") as String,
             installationId = (if (map.containsKey("installationId")) map["installationId"] else "") as String,
             providerRepositoryId = (if (map.containsKey("providerRepositoryId")) map["providerRepositoryId"] else "") as String,
             providerBranch = (if (map.containsKey("providerBranch")) map["providerBranch"] else "") as String,
             providerRootDirectory = (if (map.containsKey("providerRootDirectory")) map["providerRootDirectory"] else "") as String,
             providerSilentMode = (if (map.containsKey("providerSilentMode")) map["providerSilentMode"] else false) as Boolean,
+            providerComments = (if (map.containsKey("providerComments")) map["providerComments"] else true) as Boolean,
+            providerDeployments = (if (map.containsKey("providerDeployments")) map["providerDeployments"] else true) as Boolean,
+            providerStatuses = (if (map.containsKey("providerStatuses")) map["providerStatuses"] else true) as Boolean,
             providerBranches = (if (map.containsKey("providerBranches")) map["providerBranches"] else listOf<Any?>()) as List<String>,
             providerPaths = (if (map.containsKey("providerPaths")) map["providerPaths"] else listOf<Any?>()) as List<String>,
             buildSpecification = (if (map.containsKey("buildSpecification")) map["buildSpecification"] else "s-1vcpu-512mb") as String,

@@ -19,10 +19,24 @@ data class AnalyticsMetricList(
     @SerializedName("metrics")
     val metrics: List<AnalyticsMetric>,
 
+    /**
+     * Start of the window read, in ISO 8601. Later than requested when the range reached past the plan's data retention.
+     */
+    @SerializedName("startAt")
+    val startAt: String,
+
+    /**
+     * End of the window read, in ISO 8601.
+     */
+    @SerializedName("endAt")
+    val endAt: String,
+
 ) {
     fun toMap(): Map<String, Any?> = mapOf(
         "total" to total as Any,
         "metrics" to metrics.map { it.toMap() } as Any,
+        "startAt" to startAt as Any,
+        "endAt" to endAt as Any,
     )
 
     companion object {
@@ -32,6 +46,8 @@ data class AnalyticsMetricList(
         ) = AnalyticsMetricList(
             total = ((if (map.containsKey("total")) map["total"] else 0) as Number).toLong(),
             metrics = ((if (map.containsKey("metrics")) map["metrics"] else listOf<Any?>()) as List<Map<String, Any>>).map { AnalyticsMetric.from(map = it) },
+            startAt = (if (map.containsKey("startAt")) map["startAt"] else "") as String,
+            endAt = (if (map.containsKey("endAt")) map["endAt"] else "") as String,
         )
     }
 }

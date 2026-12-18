@@ -38,6 +38,12 @@ data class AdditionalResource(
     val value: Long,
 
     /**
+     * Number of base units in one billed unit, such as bytes in a GB. Set only for resources measured in a smaller unit than they are billed in.
+     */
+    @SerializedName("multiplier")
+    var multiplier: Long?,
+
+    /**
      * Description on invoice
      */
     @SerializedName("invoiceDesc")
@@ -50,6 +56,7 @@ data class AdditionalResource(
         "currency" to currency as Any,
         "price" to price as Any,
         "value" to value as Any,
+        "multiplier" to multiplier as Any?,
         "invoiceDesc" to invoiceDesc as Any,
     )
 
@@ -63,6 +70,7 @@ data class AdditionalResource(
             currency = (if (map.containsKey("currency")) map["currency"] else "") as String,
             price = ((if (map.containsKey("price")) map["price"] else 0.0) as Number).toDouble(),
             value = ((if (map.containsKey("value")) map["value"] else 0) as Number).toLong(),
+            multiplier = (map["multiplier"] as? Number)?.toLong(),
             invoiceDesc = (if (map.containsKey("invoiceDesc")) map["invoiceDesc"] else "") as String,
         )
     }

@@ -36,6 +36,7 @@ try {
         false, // critical (optional)
         MessagePriority.NORMAL, // priority (optional)
         "<CHANNEL_ID>", // channelId (optional)
+        false, // mutableContent (optional)
         new CoroutineCallback<>((result, error) -> {
             if (error != null) {
                 error.printStackTrace();

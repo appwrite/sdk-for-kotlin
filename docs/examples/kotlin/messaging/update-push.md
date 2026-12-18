@@ -31,6 +31,7 @@ val response = messaging.updatePush(
     contentAvailable = false, // optional
     critical = false, // optional
     priority = MessagePriority.NORMAL, // optional
-    channelId = "<CHANNEL_ID>" // optional
+    channelId = "<CHANNEL_ID>", // optional
+    mutableContent = false // optional
 )
 ```

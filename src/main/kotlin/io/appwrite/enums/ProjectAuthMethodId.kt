@@ -19,6 +19,8 @@ enum class ProjectAuthMethodId(val value: String) {
     PHONE("phone"),
     @SerializedName("passkey")
     PASSKEY("passkey"),
+    @SerializedName("qr")
+    QR("qr"),
     @SerializedName("ldap")
     LDAP("ldap");
 

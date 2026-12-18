@@ -16,7 +16,7 @@ try {
         "<DOMAIN_ID>", // domainId
         "", // name
         "<VALUE>", // value
-        1L, // ttl
+        1L, // ttl (optional)
         "<COMMENT>", // comment (optional)
         new CoroutineCallback<>((result, error) -> {
             if (error != null) {
